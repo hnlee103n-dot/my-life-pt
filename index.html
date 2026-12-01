@@ -1377,7 +1377,7 @@
       : ['body', 'money', 'work', 'life'];
 
     card.areas = keys.map(function (k) {
-      var text = a[k] || '';
+      var text = a[k] || (S.mode === 'quick' ? (a.areaDetail || '') : '');
       var stt = areaStateOf(text);
       return { key: k, label: AREA[k].label, en: AREA[k].en, text: text, state: stt.label, cls: stt.cls };
     });
