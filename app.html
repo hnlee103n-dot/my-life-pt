@@ -874,6 +874,45 @@
   .rv-head b{font-family:var(--serif);font-size:13px;font-weight:500;}
   .rv-head span{font-size:9px;letter-spacing:.05em;color:var(--muted);}
   .rv-note{margin:9px 1px 0;font-size:9.5px;line-height:1.7;color:var(--muted);}
+
+  /* ── 매일 체크인 알림 (선택) ─────────────────── */
+  .rem-sec .panel{padding-top:14px;}
+  .rem-lead{margin:0 0 12px;font-size:11.5px;line-height:1.75;color:var(--ink-soft);}
+  .rem-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .rem-lb{font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);}
+  .rem-sub{display:block;margin-top:3px;font-size:9.5px;line-height:1.5;color:var(--muted);font-weight:400;letter-spacing:.01em;}
+  .switch{
+    position:relative;flex:none;width:44px;height:25px;border-radius:999px;padding:0;
+    border:1px solid var(--line);background:var(--bg-soft);cursor:pointer;
+    transition:background .2s,border-color .2s;
+  }
+  .switch i{
+    position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;
+    background:var(--paper);box-shadow:0 1px 3px rgba(var(--rgb-char-deep),.28);
+    transition:transform .2s;
+  }
+  .switch[aria-checked="true"]{background:var(--sage);border-color:var(--sage-deep);}
+  .switch[aria-checked="true"] i{transform:translateX(19px);background:#fff;}
+  .rem-body{margin-top:13px;padding-top:13px;border-top:1px solid var(--line-soft);}
+  .rem-body[hidden]{display:none;}
+  .rem-time{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+  .rem-time label{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700;}
+  .rem-time input[type="time"]{
+    flex:none;border:1px solid var(--line);border-radius:3px;background:rgba(var(--rgb-paper),.92);
+    color:var(--ink);font-family:inherit;font-size:14px;letter-spacing:.02em;
+    padding:7px 9px;min-height:36px;
+  }
+  .rem-time input[type="time"]:focus{outline:none;border-color:var(--sage-soft);background:var(--paper);}
+  .rem-chips{margin-bottom:12px;}
+  .rem-cta{min-height:42px;font-size:12px;}
+  .rem-note{margin:9px 1px 0;font-size:9.5px;line-height:1.7;color:var(--muted);}
+  .rem-badge-row{margin:-3px 2px 11px;}
+  .rem-badge{
+    display:inline-flex;align-items:center;gap:5px;
+    border:1px solid rgba(var(--rgb-sage),.45);background:rgba(var(--rgb-sage-pale),.55);
+    color:var(--sage-deep);font-size:9px;letter-spacing:.02em;font-weight:700;
+    padding:3px 9px;border-radius:999px;
+  }
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MY LIFE PT">
@@ -1109,6 +1148,8 @@
       rvTab: '',
       cardOpen: false,
       noAutoLink: false,
+      reminderConsent: false, // 매일 체크인 알림 동의 (기본 꺼짐)
+      reminderTime: '20:00',  // 알림 시간 (HH:MM)
       lastSeen: null
     };
   }
@@ -1186,6 +1227,11 @@
       S.checks = (S.checks && typeof S.checks === 'object') ? S.checks : {};
       S.done = (S.done && typeof S.done === 'object') ? S.done : {};
       S.reviews = (S.reviews && typeof S.reviews === 'object') ? S.reviews : {};
+      /* 매일 체크인 알림 동의 · 시간 */
+      S.reminderConsent = !!o.reminderConsent;
+      S.reminderTime = /^([01]\d|2[0-3]):[0-5]\d$/.test(String(o.reminderTime || ''))
+        ? String(o.reminderTime) : '20:00';
+
       delete S.todos; delete S.checkins; delete S.card;
       return true;
     } catch (e) { return false; }
@@ -1335,6 +1381,222 @@
         navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
       } else { fallback(); }
     });
+  }
+
+  /* ══════════════════════════════════════════
+     3.2 매일 체크인 알림 (동의 기반 · .ics)
+     ══════════════════════════════════════════ */
+  var REM_URL = 'https://hnlee103n-dot.github.io/my-life-pt/app.html';
+  var REM_DEFAULT = '20:00';
+  var REM_TITLE = '[MY LIFE PT] 오늘 하루 어땠나요? (10초 체크업)';
+  var REM_CHIPS = [
+    { t: '08:00', l: '오전 8:00' },
+    { t: '12:30', l: '점심 12:30' },
+    { t: '20:00', l: '저녁 8:00' },
+    { t: '22:00', l: '밤 10:00' }
+  ];
+
+  function remOn() { return !!S.reminderConsent; }
+  function remTimeOK(t) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(t || '')); }
+  function remTime() { return remTimeOK(S.reminderTime) ? String(S.reminderTime) : REM_DEFAULT; }
+
+  function remBadgeHTML() {
+    if (!remOn()) { return ''; }
+    return '<span class="rem-badge" data-rem-badge>📅 매일 ' + esc(remTime()) + ' 체크인 약속</span>';
+  }
+  function remBadgeRowHTML() {
+    var b = remBadgeHTML();
+    return b ? '<div class="rem-badge-row">' + b + '</div>' : '';
+  }
+
+  /* 세팅·오늘·매니지먼트 화면에 같은 블록을 놓고, 동의한 사람에게만 몸통을 펼칩니다. */
+  function reminderHTML(ctx) {
+    var on = remOn(), t = remTime();
+    var chips = REM_CHIPS.map(function (c) {
+      var sel = c.t === t;
+      return '<button class="chip' + (sel ? ' on' : '') + '" type="button" data-rem-chip="' + c.t + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' + c.l + '</button>';
+    }).join('');
+    return '<div class="sec rem-sec" data-rem-sec="' + esc(ctx) + '">' +
+      '<div class="sec-head"><span class="k">Daily Check-in</span><span class="n">선택</span></div>' +
+      '<h3 class="sec-title">매일 체크인 알림 (선택)</h3>' +
+      '<div class="panel">' +
+        '<p class="rem-lead">매일 정해진 시간에 오늘 하루 어땠는지 알림을 받아볼까요?</p>' +
+        '<div class="rem-row">' +
+          '<span class="rem-lb">알림 받기<span class="rem-sub" data-rem-sub>' +
+            (on ? esc(t) + ' · 매일 반복' : '켜면 시간을 고를 수 있어요') +
+          '</span></span>' +
+          '<button class="switch" type="button" role="switch" data-rem-toggle aria-checked="' + (on ? 'true' : 'false') + '" aria-label="매일 체크인 알림 받기"><i></i></button>' +
+        '</div>' +
+        '<div class="rem-body" data-rem-body' + (on ? '' : ' hidden') + '>' +
+          '<div class="rem-time">' +
+            '<label for="rem-time-' + esc(ctx) + '">시간</label>' +
+            '<input type="time" id="rem-time-' + esc(ctx) + '" data-rem-time value="' + esc(t) + '" step="300" aria-label="체크인 알림 시간">' +
+          '</div>' +
+          '<div class="chips rem-chips">' + chips + '</div>' +
+          '<button class="btn btn-primary rem-cta" type="button" data-rem-ics>📅 내 캘린더에 30일 알림 넣기</button>' +
+          '<p class="rem-note">버튼을 누르면 오늘부터 30일, 매일 같은 시간에 울리는 캘린더 파일(.ics)이 만들어져요. 파일을 열면 캘린더에 등록되고, 캘린더 앱에서 언제든 지울 수 있어요.</p>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function setReminderTime(v) {
+    if (!remTimeOK(v)) { return; }
+    S.reminderTime = String(v);
+    save();
+    all('[data-rem-time]').forEach(function (i) { if (i.value !== S.reminderTime) { i.value = S.reminderTime; } });
+    all('[data-rem-chip]').forEach(function (b) {
+      var sel = b.getAttribute('data-rem-chip') === S.reminderTime;
+      b.classList.toggle('on', sel);
+      b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+    });
+    all('[data-rem-sub]').forEach(function (s) { s.textContent = S.reminderTime + ' · 매일 반복'; });
+    all('[data-rem-badge]').forEach(function (b) { b.textContent = '📅 매일 ' + S.reminderTime + ' 체크인 약속'; });
+  }
+
+  /* ── .ics 만들기 (RRULE 30일 · VALARM 정각) ── */
+  function icsEsc(s) {
+    return String(s == null ? '' : s)
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\r?\n/g, '\\n');
+  }
+  function icsBytes(ch) { var c = ch.charCodeAt(0); return c < 128 ? 1 : (c < 2048 ? 2 : 3); }
+  /* 캘린더 호환을 위해 75바이트마다 줄을 접습니다(이어지는 줄은 한 칸 띄우기). */
+  function icsFold(line) {
+    var parts = [], cur = '', n = 0, firstLine = true, i, ch, b, cap;
+    for (i = 0; i < line.length; i++) {
+      ch = line.charAt(i);
+      b = icsBytes(ch);
+      cap = firstLine ? 73 : 72;
+      if (n + b > cap && cur) {
+        parts.push(cur);
+        cur = ' ';
+        n = 1;
+        firstLine = false;
+      }
+      cur += ch;
+      n += b;
+    }
+    parts.push(cur);
+    return parts.join('\r\n');
+  }
+  function icsUTC(d) {
+    return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' +
+      pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z';
+  }
+  function icsLocalStamp(d) {
+    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' +
+      pad(d.getHours()) + pad(d.getMinutes()) + '00';
+  }
+  function reminderICS() {
+    var t = remTime();
+    var p = t.split(':');
+    var hh = Number(p[0]), mm = Number(p[1]);
+    var d0 = today();
+    var startAt = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate(), hh, mm, 0);
+    var endAt = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate(), hh, mm + 10, 0);
+    var uid = 'mylifept-checkin-' + keyOf(d0).replace(/-/g, '') + '-' + t.replace(':', '') + '@hnlee103n-dot.github.io';
+    var desc = [];
+    if (String(S.coverName || '').trim()) { desc.push('이번 30일: ' + String(S.coverName).trim()); }
+    if (buildText()) { desc.push('BUILD: ' + buildText()); }
+    if (outcomeText()) { desc.push('30일 후: ' + outcomeText()); }
+    if (desc.length) { desc.push(''); }
+    desc.push('10초면 충분해요. 오늘 하루 어땠는지 하나만 골라 주세요.');
+    desc.push('앱 열기: ' + REM_URL);
+
+    var L = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//MY LIFE PT//30 Day Check-in//KO',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:MY LIFE PT — 매일 체크인',
+      'X-WR-TIMEZONE:Asia/Seoul',
+      'BEGIN:VTIMEZONE',
+      'TZID:Asia/Seoul',
+      'X-LIC-LOCATION:Asia/Seoul',
+      'BEGIN:STANDARD',
+      'DTSTART:19700101T000000',
+      'TZOFFSETFROM:+0900',
+      'TZOFFSETTO:+0900',
+      'TZNAME:KST',
+      'END:STANDARD',
+      'END:VTIMEZONE',
+      'BEGIN:VEVENT',
+      'UID:' + uid,
+      'DTSTAMP:' + icsUTC(new Date()),
+      'DTSTART;TZID=Asia/Seoul:' + icsLocalStamp(startAt),
+      'DTEND;TZID=Asia/Seoul:' + icsLocalStamp(endAt),
+      'RRULE:FREQ=DAILY;COUNT=30',
+      'SUMMARY:' + icsEsc(REM_TITLE),
+      'DESCRIPTION:' + icsEsc(desc.join('\n')),
+      'URL:' + REM_URL,
+      'LOCATION:' + icsEsc('MY LIFE PT'),
+      'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:' + icsEsc(REM_TITLE),
+      'TRIGGER:PT0M',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+    return L.map(icsFold).join('\r\n') + '\r\n';
+  }
+
+  function reminderFileName() {
+    return 'MY_LIFE_PT_체크인_' + todayKey().replace(/-/g, '') + '.ics';
+  }
+  function downloadReminderICS() {
+    var ok = false;
+    try {
+      var blob = new Blob([reminderICS()], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = reminderFileName();
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      ok = true;
+      setTimeout(function () {
+        try { document.body.removeChild(a); } catch (e) {}
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }, 4000);
+    } catch (e) { ok = false; }
+    toast(ok ? '캘린더 파일을 열면 매일 알림이 등록돼요.' : '캘린더 파일을 만들지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+  }
+
+  /* 화면 하나(host) 안의 알림 블록만 연결합니다. */
+  function wireReminder(host) {
+    if (!host) { return; }
+    var sw = host.querySelector('[data-rem-toggle]');
+    if (sw) {
+      sw.addEventListener('click', function () {
+        S.reminderConsent = !S.reminderConsent;
+        if (S.reminderConsent) { S.reminderTime = remTime(); }
+        save();
+        if (S.screen === 'setup') { rerenderSetup(); }
+        else if (S.screen === 'manage') { renderManage(); }
+        else { renderToday(); }
+        toast(S.reminderConsent
+          ? '매일 ' + remTime() + ' 체크인 알림을 준비했어요 🌿'
+          : '매일 체크인 알림을 껐어요. 캘린더에 넣은 알림은 캘린더 앱에서 지울 수 있어요.');
+      });
+    }
+    var ti = host.querySelector('[data-rem-time]');
+    if (ti) {
+      ti.addEventListener('change', function () { setReminderTime(ti.value); });
+    }
+    Array.prototype.slice.call(host.querySelectorAll('[data-rem-chip]')).forEach(function (b) {
+      b.addEventListener('click', function () { setReminderTime(b.getAttribute('data-rem-chip')); });
+    });
+    var ics = host.querySelector('[data-rem-ics]');
+    if (ics) {
+      ics.addEventListener('click', function () { downloadReminderICS(); });
+    }
   }
 
   /* ── QR 인터뷰 카드 읽기 ─────────────────── */
@@ -1586,6 +1848,7 @@
         addBlock +
       '</div>' +
       on.map(setupPanelHTML).join('') +
+      reminderHTML('setup') +
       '<div class="setup-tools">' +
         '<button class="mini-link" id="exampleBtn" type="button">예시로 채워보기</button>' +
         '<button class="mini-link" id="coverBtn" type="button" style="margin-left:14px">표지 보기</button>' +
@@ -1598,6 +1861,7 @@
       sb.textContent = (S.started && hasPlan()) ? '실행계획 저장하고 이어가기 →' : '이 BUILD로 30일 시작하기 →';
     }
     wireSetup();
+    wireReminder(host);
   }
 
   function syncGoals() {
@@ -1927,6 +2191,7 @@
 
     host.innerHTML = '' +
       '<div class="view-head"><h2>오늘</h2><span class="sub">' + dLabel(tk) + ' · ' + dayLabel + '</span></div>' +
+      remBadgeRowHTML() +
 
       '<div class="panel">' +
         '<div class="prog-top">' +
@@ -1965,9 +2230,12 @@
         '</div>' +
       '</div>' +
 
+      reminderHTML('today') +
+
       '<p class="micro" style="text-transform:none;letter-spacing:.02em">기록은 이 기기에만 저장됩니다 · MY LIFE PT 30 DAY</p>';
 
     wireToday();
+    wireReminder(host);
     host.scrollTop = st0;
   }
 
@@ -2156,6 +2424,7 @@
 
     host.innerHTML = '' +
       '<div class="view-head"><h2>매니지먼트</h2><span class="sub">' + mdot(keyOf(startDate())) + ' – ' + mdot(keyOf(endDate())) + '</span></div>' +
+      remBadgeRowHTML() +
 
       '<div class="panel" style="padding:14px 12px 12px">' +
         '<div class="cal-top"><b>' + md(keyOf(startDate())) + ' – ' + md(keyOf(endDate())) + '</b><span>' + dLabel(tk) + ' · ' + elapsedDays() + '/30일</span></div>' +
@@ -2201,9 +2470,12 @@
         '<p class="copy-note">복사한 내용을 ChatGPT의 <b>MY LIFE AI</b>에 붙여넣으면,<br>이 30일에 이어갈 것과 조정할 것 한 가지씩을 짚어 줍니다.</p>' +
       '</div>' +
 
+      reminderHTML('manage') +
+
       '<p class="micro" style="text-transform:none;letter-spacing:.02em">날짜를 누르면 그날 기록을 고칠 수 있어요</p>';
 
     wireManage();
+    wireReminder(host);
     host.scrollTop = st0;
   }
 
