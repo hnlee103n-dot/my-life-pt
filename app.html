@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6EFE7">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MY LIFE PT 30일">
+<meta name="application-name" content="MY LIFE PT 30일">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest-app.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>MY LIFE PT — 30일 체크업 · 플래너 · 매니지먼트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F6EFE7;
+    --paper:#FCF9F5;
+    --paper-2:#FAF5EF;
+    --paper-lit:#F9F4EF;
+    --paper-hover:#FAF5F0;
+    --bg-glow:#FAF5EF;
+    --bg-soft:#F2EBE3;
+    --bg-deep:#EDE6DE;
+    --card-top:#FDFBF8;
+    --card-bottom:#F9F4ED;
+    --ink:#2E2520;
+    --ink-soft:#645C56;
+    --muted:#968E87;
+    --muted-2:#A69E97;
+    --sage:#B87B5E;
+    --sage-deep:#93593E;
+    --sage-deeper:#7F4D36;
+    --sage-pale:#F1E5DD;
+    --sage-soft:#DDC0B1;
+    --sage-wash:#F9F3ED;
+    --line:#E2D7CA;
+    --line-soft:#EDE5DC;
+    --line-inner:#E2D7CA;
+    --line-warm:#EAE2D8;
+    --gold:#C2A17C;
+    --gold-ink:#A27543;
+    --gold-tint:#F4EEE5;
+    --char:#3A2C23;
+    --char-top:#443329;
+    --char-deep:#352820;
+    --scrim:#251E1A;
+    --rgb-paper:252,249,245;
+    --rgb-paper-2:250,245,239;
+    --rgb-paper-lit:249,244,239;
+    --rgb-sage:184,123,94;
+    --rgb-sage-pale:241,229,221;
+    --rgb-sage-soft:221,192,177;
+    --rgb-gold:194,161,124;
+    --rgb-gold-tint:244,238,229;
+    --rgb-line:226,215,202;
+    --rgb-line-warm:234,226,216;
+    --rgb-line-inner:226,215,202;
+    --rgb-card-bottom:249,244,237;
+    --rgb-ink:46,37,32;
+    --rgb-char-deep:53,40,32;
+    --rgb-scrim:37,30,26;
+    --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo",Batang,serif;
+    --sans:"Noto Sans KR","Noto Sans CJK KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;height:100%;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    overflow-x:hidden;
+    background:radial-gradient(120% 80% at 50% -20%, var(--bg-glow) 0%, var(--ivory) 45%, var(--bg-deep) 100%);
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font-family:inherit;}
+  :focus-visible{outline:2px solid var(--sage-deep);outline-offset:2px;}
+
+  /* ── app shell ─────────────────────────────── */
+  .app{
+    position:relative;
+    display:flex;flex-direction:column;
+    width:100%;max-width:480px;margin:0 auto;
+    height:100vh;height:100dvh;
+    overflow:hidden;
+    background:linear-gradient(180deg,var(--paper) 0%,var(--paper-lit) 55%,var(--bg-soft) 100%);
+  }
+  @media (min-width:560px){
+    body{padding:26px 0;height:auto;min-height:100vh;display:flex;align-items:center;justify-content:center;}
+    .app{
+      height:min(884px,calc(100vh - 52px));
+      border:1px solid var(--line-soft);border-radius:5px;
+      box-shadow:0 40px 80px -60px rgba(var(--rgb-ink),.55), 0 1px 0 rgba(255,255,255,.7) inset;
+    }
+  }
+
+  /* ── header ────────────────────────────────── */
+  .appbar{
+    flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:calc(13px + env(safe-area-inset-top)) 20px 9px;
+  }
+  .brand{display:flex;align-items:center;gap:8px;min-width:0;}
+  .brand b{
+    font-family:var(--serif);font-size:13px;font-weight:600;
+    letter-spacing:.2em;color:var(--ink);white-space:nowrap;
+  }
+  .brand i{
+    font-style:normal;font-size:7.5px;letter-spacing:.16em;color:var(--sage-deep);
+    border:1px solid rgba(var(--rgb-sage),.5);border-radius:1px;
+    padding:2.5px 5px 2px;background:rgba(var(--rgb-sage-pale),.6);
+    white-space:nowrap;
+  }
+  .card-btn{
+    display:inline-flex;align-items:center;gap:5px;
+    border:0;background:none;padding:6px 0 6px 8px;
+    font-size:10.5px;letter-spacing:-.01em;color:var(--muted);cursor:pointer;
+    white-space:nowrap;
+  }
+  .card-btn:hover{color:var(--ink-soft);}
+  .card-btn svg{width:12px;height:12px;}
+
+  /* ── stage / views ─────────────────────────── */
+  .stage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;}
+  .view{display:none;flex-direction:column;flex:1;min-height:0;position:relative;}
+  .view.active{display:flex;}
+  .scroll{
+    flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
+    padding:4px 18px calc(26px + env(safe-area-inset-bottom));
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  }
+  .scroll::-webkit-scrollbar{width:4px;}
+  .scroll::-webkit-scrollbar-thumb{background:var(--line-soft);border-radius:4px;}
+
+  .view-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:8px 2px 13px;}
+  .view-head h2{font-family:var(--serif);font-size:17px;font-weight:500;letter-spacing:-.01em;margin:0;color:var(--ink);}
+  .view-head .sub{font-size:9px;letter-spacing:.16em;color:var(--muted);}
+
+  /* ── LIFE CHECK 카드 ───────────────────────── */
+  .lifecard{
+    position:relative;background:linear-gradient(180deg,var(--card-top) 0%,var(--card-bottom) 100%);
+    border:1px solid var(--line);border-radius:3px;
+    padding:19px 18px 12px;
+    box-shadow:0 22px 44px -40px rgba(var(--rgb-ink),.85), 0 1px 0 rgba(255,255,255,.8) inset;
+  }
+  .lifecard::after{
+    content:"";position:absolute;inset:6px;border:1px solid rgba(var(--rgb-line-inner),.5);
+    border-radius:2px;pointer-events:none;
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .card-kicker{font-size:8.5px;letter-spacing:.3em;color:var(--sage-deep);font-weight:700;}
+  .card-no{font-family:var(--serif);font-size:11px;letter-spacing:.1em;color:var(--gold);}
+  .card-date{margin-top:6px;font-size:9.5px;letter-spacing:.14em;color:var(--muted);}
+  .card-orn{display:flex;align-items:center;gap:8px;margin:11px 0 10px;}
+  .card-orn span{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
+  .card-orn i{width:3.5px;height:3.5px;background:var(--gold);transform:rotate(45deg);}
+  .card-headline{
+    font-family:var(--serif);font-size:15.5px;line-height:1.66;letter-spacing:-.02em;
+    color:var(--ink);margin:0;
+  }
+  .card-headline.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .lifecard.compact{padding:15px 16px 9px;}
+  .lifecard.compact .card-headline{font-size:14.5px;line-height:1.6;margin-top:2px;}
+  .act-inline{
+    margin:7px 0 0;font-size:11.5px;line-height:1.65;color:var(--ink-soft);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .act-inline .ia{color:var(--sage-deep);font-family:var(--serif);font-size:9px;margin-right:3px;}
+  .act-inline .sep{color:var(--line);margin:0 6px;}
+  .card-block{margin-top:11px;}
+  .card-block h4{
+    margin:0 0 5px;font-size:8.5px;letter-spacing:.22em;color:var(--muted);
+    font-weight:700;text-transform:uppercase;
+  }
+  .card-block p{margin:0;font-size:12.5px;line-height:1.72;color:var(--ink);}
+  .card-block p.soft{color:var(--ink-soft);}
+  .act-list{list-style:none;margin:0;padding:0;}
+  .act-list li{
+    display:flex;align-items:flex-start;gap:8px;padding:6px 0;
+    border-top:1px solid rgba(var(--rgb-line-warm),.75);
+  }
+  .act-list li:first-child{border-top:0;padding-top:1px;}
+  .act-mark{
+    flex:none;width:15px;height:15px;margin-top:1px;border-radius:50%;
+    border:1px solid rgba(var(--rgb-sage),.45);background:rgba(var(--rgb-sage-pale),.6);
+    display:grid;place-items:center;color:var(--sage-deep);
+    font-family:var(--serif);font-size:8px;
+  }
+  .act-text{flex:1;min-width:0;font-size:12.5px;line-height:1.66;color:var(--ink);}
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:12px;padding-top:9px;border-top:1px solid var(--line-soft);
+    font-size:8px;letter-spacing:.16em;color:var(--muted-2);text-transform:uppercase;
+  }
+  .card-foot b{font-weight:500;color:var(--sage-deep);letter-spacing:.1em;}
+  .card-toggle{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:100%;margin-top:9px;padding:7px 0 2px;border:0;background:none;
+    font-size:10px;letter-spacing:.02em;color:var(--muted);cursor:pointer;
+  }
+  .card-toggle:hover{color:var(--sage-deep);}
+  .card-toggle svg{width:10px;height:10px;transition:transform .25s;}
+  .card-toggle.up svg{transform:rotate(180deg);}
+  .edit-link{
+    border:0;background:none;padding:0;cursor:pointer;
+    font-size:10px;letter-spacing:.02em;color:var(--sage-deep);text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .card-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;}
+
+  /* ── 섹션 ──────────────────────────────────── */
+  .sec{margin-top:22px;}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 9px;}
+  .sec-head .k{font-size:8.5px;letter-spacing:.24em;color:var(--muted);font-weight:700;text-transform:uppercase;}
+  .sec-head .n{font-size:10px;color:var(--muted);letter-spacing:-.01em;}
+  .sec-title{
+    font-family:var(--serif);font-size:14.5px;font-weight:500;letter-spacing:-.01em;
+    margin:0 2px 10px;color:var(--ink);
+  }
+  .panel{
+    border:1px solid var(--line);border-radius:3px;
+    background:rgba(var(--rgb-paper),.94);
+    box-shadow:0 14px 30px -32px rgba(var(--rgb-ink),.8);
+    padding:15px 15px 14px;
+  }
+  .setup-cta{
+    position:sticky;bottom:-1px;z-index:4;
+    margin:11px -18px 0;padding:10px 18px 10px;
+    background:rgba(var(--rgb-paper-lit),.97);
+    border-top:1px solid var(--line-soft);
+    box-shadow:0 -16px 26px -24px rgba(var(--rgb-ink),.6);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .setup-cta .btn{min-height:44px;}
+
+  /* ── 체크업 ────────────────────────────────── */
+  .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+  .pick{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    min-height:82px;padding:11px 4px 10px;cursor:pointer;
+    border:1px solid var(--line);border-radius:3px;
+    background:linear-gradient(180deg,rgba(var(--rgb-paper),1),rgba(var(--rgb-paper-2),.85));
+    transition:border-color .18s,background .18s,transform .12s,box-shadow .18s;
+  }
+  .pick em{font-style:normal;font-size:19px;line-height:1;filter:saturate(.85);}
+  .pick b{font-size:12px;font-weight:700;letter-spacing:-.01em;color:var(--ink-soft);}
+  .pick span{font-size:8.5px;letter-spacing:.02em;color:var(--muted-2);}
+  .pick:active{transform:translateY(1px);}
+  .pick:hover{border-color:var(--sage-soft);background:var(--paper-hover);}
+  .pick.on{
+    border-color:rgba(var(--rgb-sage),.75);
+    background:linear-gradient(180deg,rgba(var(--rgb-sage-pale),.85),rgba(var(--rgb-sage-pale),.35));
+    box-shadow:0 10px 22px -22px rgba(var(--rgb-sage-deep),.9);
+  }
+  .pick.on b{color:var(--sage-deeper);}
+  .pick.on span{color:var(--sage-deep);}
+  .saved-line{
+    display:flex;align-items:center;gap:6px;margin:11px 1px 0;
+    font-size:10.5px;line-height:1.6;color:var(--sage-deep);min-height:16px;
+  }
+  .saved-line svg{width:11px;height:11px;flex:none;}
+  .saved-line.empty{color:var(--muted);}
+
+  .memo{
+    margin-top:11px;border-top:1px solid var(--line-soft);padding-top:11px;
+  }
+  .memo-input{
+    width:100%;border:1px solid var(--line);border-radius:3px;
+    background:rgba(var(--rgb-paper),.9);color:var(--ink);
+    font-family:inherit;font-size:14px;line-height:1.6;letter-spacing:-.01em;
+    padding:10px 11px;resize:none;
+  }
+  .memo-input::placeholder{color:var(--muted-2);}
+  .memo-input:focus{outline:none;border-color:var(--sage-soft);background:var(--paper);}
+  .memo-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;}
+  .auto{font-size:9px;letter-spacing:.04em;color:var(--muted-2);}
+  .mini-link{
+    border:0;background:none;padding:2px 0;cursor:pointer;
+    font-size:9.5px;letter-spacing:.02em;color:var(--muted);text-decoration:underline;text-underline-offset:2px;
+  }
+  .mini-link:hover{color:var(--sage-deep);}
+
+  /* ── 주간 도트 ─────────────────────────────── */
+  .week{
+    display:grid;grid-template-columns:repeat(7,1fr);gap:2px;
+    margin-top:11px;padding-top:11px;border-top:1px solid var(--line-soft);
+  }
+  .wd{display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .wd .lb{font-size:8.5px;letter-spacing:.04em;color:var(--muted-2);}
+  .wd .d{
+    width:22px;height:22px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(var(--rgb-paper),.6);
+    display:grid;place-items:center;font-size:9.5px;color:var(--muted-2);
+    font-variant-numeric:tabular-nums;
+  }
+  .wd.today .d{border-color:var(--sage-deep);box-shadow:0 0 0 2px rgba(var(--rgb-sage-pale),.9);}
+  .wd.today .lb{color:var(--sage-deep);font-weight:700;}
+  .wd .d.did{background:var(--sage);border-color:var(--sage);color:#fff;}
+  .wd .d.part{background:var(--gold);border-color:var(--gold);color:#fff;}
+  .wd .d.rest{background:var(--muted-2);border-color:var(--muted-2);color:#fff;}
+  .wd.out .d{opacity:.4;}
+
+  /* ── 캘린더 ────────────────────────────────── */
+  .cal-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 11px;}
+  .cal-top b{font-family:var(--serif);font-size:15px;font-weight:500;letter-spacing:.02em;}
+  .cal-top span{font-size:9.5px;letter-spacing:.08em;color:var(--muted);}
+  .cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:5px;}
+  .cal-head span{
+    text-align:center;font-size:8.5px;letter-spacing:.06em;color:var(--muted-2);
+  }
+  .cal-head span:nth-child(6){color:var(--sage-deep);}
+  .cal-head span:nth-child(7){color:var(--gold-ink);}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+  .cell{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    height:44px;border:1px solid transparent;border-radius:3px;
+    background:rgba(var(--rgb-paper-2),.55);cursor:pointer;
+    transition:background .18s,border-color .18s,transform .12s;
+  }
+  .cell.blank{background:none;cursor:default;}
+  .cell .dn{font-size:11px;line-height:1;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .cell .mo{position:absolute;top:3px;left:4px;font-size:7px;letter-spacing:0;color:var(--muted-2);}
+  .cell .dd{width:5px;height:5px;border-radius:50%;background:transparent;}
+  .cell.did{background:rgba(var(--rgb-sage-pale),.92);border-color:rgba(var(--rgb-sage),.35);}
+  .cell.did .dn{color:var(--sage-deeper);font-weight:700;}
+  .cell.did .dd{background:var(--sage);}
+  .cell.part{background:rgba(var(--rgb-gold-tint),.95);border-color:rgba(var(--rgb-gold),.4);}
+  .cell.part .dn{color:var(--gold-ink);font-weight:700;}
+  .cell.part .dd{background:var(--gold);}
+  .cell.rest{background:rgba(var(--rgb-line),.32);border-color:rgba(var(--rgb-line),.8);}
+  .cell.rest .dd{background:var(--muted-2);}
+  .cell.today{border-color:var(--sage-deep);box-shadow:0 0 0 2px rgba(var(--rgb-sage),.16) inset;}
+  .cell.today .dn{font-weight:700;color:var(--ink);}
+  .cell:hover:not(.blank){border-color:var(--sage-soft);}
+  .cell:active:not(.blank){transform:translateY(1px);}
+  .cell.future .dn{color:var(--muted-2);}
+
+  .legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:11px 2px 0;}
+  .legend span{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;color:var(--muted);}
+  .legend i{width:7px;height:7px;border-radius:50%;display:block;}
+  .legend i.did{background:var(--sage);}
+  .legend i.part{background:var(--gold);}
+  .legend i.rest{background:var(--muted-2);}
+  .legend i.none{background:none;border:1px solid var(--line);}
+  .sum-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line-soft);}
+
+  /* ── 카드 한 줄 요약 ───────────────────────── */
+  .strip{
+    width:100%;display:flex;align-items:center;gap:9px;text-align:left;cursor:pointer;
+    border:1px solid var(--line);border-radius:3px;background:rgba(var(--rgb-paper),.9);
+    padding:9px 11px;margin:0 0 2px;
+    transition:border-color .18s,background .18s;
+  }
+  .strip:hover{border-color:var(--sage-soft);background:var(--paper-hover);}
+  .strip-k{flex:none;font-size:7.5px;letter-spacing:.22em;color:var(--sage-deep);font-weight:700;}
+  .strip-t{
+    flex:1;min-width:0;font-size:11px;line-height:1.5;color:var(--ink-soft);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .strip b{flex:none;font-family:var(--serif);font-size:10px;font-weight:500;letter-spacing:.06em;color:var(--gold-ink);}
+  .sum-row b{font-family:var(--serif);font-size:14px;font-weight:500;color:var(--ink);}
+  .sum-row span{font-size:9.5px;letter-spacing:.04em;color:var(--muted);}
+
+  /* ── 투두 ──────────────────────────────────── */
+  .todo-form{display:flex;gap:6px;margin-bottom:10px;}
+  .todo-form input{
+    flex:1;min-width:0;border:1px solid var(--line);border-radius:3px;
+    background:rgba(var(--rgb-paper),.92);color:var(--ink);
+    font-family:inherit;font-size:14px;line-height:1.5;letter-spacing:-.01em;
+    padding:9px 11px;
+  }
+  .todo-form input::placeholder{color:var(--muted-2);}
+  .todo-form input:focus{outline:none;border-color:var(--sage-soft);}
+  .todo-form button{
+    flex:none;width:40px;border:1px solid var(--char);border-radius:3px;
+    background:var(--char);color:var(--paper-lit);cursor:pointer;
+    display:grid;place-items:center;
+  }
+  .todo-form button svg{width:14px;height:14px;}
+  .todo-form button:active{transform:translateY(1px);}
+  .scope{display:flex;gap:5px;margin-bottom:11px;}
+  .scope button{
+    border:1px solid var(--line);border-radius:999px;background:rgba(var(--rgb-paper),.8);
+    font-size:10.5px;letter-spacing:-.01em;color:var(--ink-soft);
+    padding:5px 11px;cursor:pointer;
+  }
+  .scope button.on{border-color:rgba(var(--rgb-sage),.65);background:rgba(var(--rgb-sage-pale),.8);color:var(--sage-deeper);font-weight:700;}
+  .todo-group{margin-top:12px;}
+  .todo-group:first-of-type{margin-top:0;}
+  .tg-head{font-size:8.5px;letter-spacing:.2em;color:var(--muted);font-weight:700;text-transform:uppercase;margin:0 1px 5px;}
+  .todo{
+    display:flex;align-items:flex-start;gap:9px;padding:8px 1px;
+    border-top:1px solid rgba(var(--rgb-line-warm),.7);
+  }
+  .todo:first-of-type{border-top:0;}
+  .todo .box{
+    flex:none;width:17px;height:17px;margin-top:1px;border-radius:2px;cursor:pointer;
+    border:1px solid var(--line);background:rgba(var(--rgb-paper),.9);
+    display:grid;place-items:center;color:var(--sage-deep);
+  }
+  .todo .box svg{width:10px;height:10px;opacity:0;}
+  .todo .box.on{background:rgba(var(--rgb-sage-pale),.9);border-color:rgba(var(--rgb-sage),.6);}
+  .todo .box.on svg{opacity:1;}
+  .todo .tx{flex:1;min-width:0;font-size:12.5px;line-height:1.6;color:var(--ink);}
+  .todo.done .tx{color:var(--muted-2);text-decoration:line-through;text-decoration-color:var(--line);}
+  .todo .del{
+    flex:none;border:0;background:none;padding:2px 0 2px 4px;cursor:pointer;
+    color:var(--muted-2);font-size:13px;line-height:1;
+  }
+  .todo .del:hover{color:var(--sage-deep);}
+  .todo-empty{padding:14px 2px;text-align:center;font-size:11px;line-height:1.7;color:var(--muted);}
+
+  /* ── 주간 회고 ─────────────────────────────── */
+  .review-card{
+    border:1px solid var(--line);border-radius:3px;
+    background:linear-gradient(180deg,var(--card-top) 0%,var(--card-bottom) 100%);
+    padding:15px 15px 13px;margin-bottom:10px;
+    box-shadow:0 16px 32px -34px rgba(var(--rgb-ink),.8);
+  }
+  .review-card.now{border-color:rgba(var(--rgb-sage),.55);}
+  .wk-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+  .wk-top b{font-family:var(--serif);font-size:13px;font-weight:500;letter-spacing:.01em;}
+  .wk-top span{font-size:9px;letter-spacing:.06em;color:var(--muted);}
+  .wk-bar{display:flex;align-items:center;gap:3px;margin-top:9px;}
+  .wk-bar i{flex:1;height:3px;border-radius:2px;background:var(--line-soft);display:block;}
+  .wk-bar i.did{background:var(--sage);}
+  .wk-bar i.part{background:var(--gold);}
+  .wk-bar i.rest{background:var(--muted-2);}
+  .wk-stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:7px;font-size:9px;letter-spacing:.02em;color:var(--muted);}
+  .wk-stats b{font-weight:700;color:var(--ink-soft);}
+  .field{margin-top:11px;}
+  .field label{
+    display:block;font-size:8.5px;letter-spacing:.2em;color:var(--muted);
+    font-weight:700;text-transform:uppercase;margin-bottom:5px;
+  }
+  .field label em{font-style:normal;letter-spacing:.02em;text-transform:none;color:var(--muted-2);font-weight:400;margin-left:5px;font-size:9px;}
+  .field textarea{
+    width:100%;min-height:52px;border:1px solid var(--line);border-radius:3px;
+    background:rgba(var(--rgb-paper),.9);color:var(--ink);
+    font-family:inherit;font-size:13.5px;line-height:1.65;letter-spacing:-.01em;
+    padding:8px 10px;resize:none;
+  }
+  .field textarea::placeholder{color:var(--muted-2);}
+  .field textarea:focus{outline:none;border-color:var(--sage-soft);background:var(--paper);}
+  .field .foot{display:flex;justify-content:flex-end;margin-top:4px;min-height:12px;}
+  .field .foot span{font-size:8.5px;letter-spacing:.04em;color:var(--muted-2);}
+
+  /* ── 버튼 ──────────────────────────────────── */
+  .btn{
+    width:100%;min-height:46px;border-radius:2px;cursor:pointer;
+    font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    border:1px solid transparent;transition:background .2s,border-color .2s,color .2s,transform .12s;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:linear-gradient(180deg,var(--char) 0%,var(--char-deep) 100%);color:var(--paper-lit);}
+  .btn-primary.is-copied{background:linear-gradient(180deg,var(--sage-deep) 0%,var(--sage-deeper) 100%);}
+  .btn-ghost{background:rgba(var(--rgb-paper),.9);border-color:var(--line);color:var(--ink-soft);}
+  .btn-ghost:hover{border-color:var(--sage);color:var(--sage-deep);}
+  .btn.danger{border-color:rgba(var(--rgb-sage),.35);color:var(--sage-deep);background:rgba(var(--rgb-sage-pale),.35);}
+  .btn svg{width:14px;height:14px;}
+  .btn + .btn{margin-top:8px;}
+  .copy-wrap{margin-top:18px;}
+  .copy-note{margin:8px 2px 0;text-align:center;font-size:10px;line-height:1.65;color:var(--muted);}
+
+  /* ── 설정 패널 (카드 없을 때) ──────────────── */
+  .setup{padding:8px 0 10px;}
+  .kicker{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    font-size:8.5px;letter-spacing:.3em;color:var(--muted);
+    text-transform:uppercase;font-weight:500;
+  }
+  .kicker .rule{flex:1;height:1px;max-width:46px;background:linear-gradient(90deg,transparent,var(--line));}
+  .kicker .rule:last-child{background:linear-gradient(270deg,transparent,var(--line));}
+  .badge{
+    margin:18px auto 0;width:max-content;
+    border:1px solid var(--sage);color:var(--sage-deep);
+    font-size:9.5px;letter-spacing:.2em;font-weight:500;
+    padding:5px 12px 4px;border-radius:2px;background:rgba(var(--rgb-sage-pale),.5);
+  }
+  .setup h1{
+    font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.5;
+    letter-spacing:-0.02em;text-align:center;margin:15px 0 0;color:var(--ink);
+  }
+  .setup h1 .thin{font-weight:400;}
+  .setup .lead{margin:11px 0 0;text-align:center;font-size:12.5px;line-height:1.85;color:var(--ink-soft);}
+  .orn{display:flex;align-items:center;justify-content:center;gap:9px;margin:15px 0 14px;}
+  .orn span{display:block;width:38px;height:1px;background:var(--line);}
+  .orn i{display:block;width:4px;height:4px;background:var(--gold);transform:rotate(45deg);opacity:.85;}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+  .tag{
+    font-size:9px;letter-spacing:.04em;padding:2.5px 6px;border-radius:2px;
+    border:1px solid var(--line);color:var(--muted);background:rgba(var(--rgb-paper),.8);
+  }
+  .tag.sage{border-color:rgba(var(--rgb-sage),.5);color:var(--sage-deep);background:rgba(var(--rgb-sage-pale),.65);}
+  .tag.gold{border-color:rgba(var(--rgb-gold),.5);color:var(--gold-ink);background:rgba(var(--rgb-gold-tint),.6);}
+  .micro{
+    margin:16px 0 0;text-align:center;font-size:8.5px;letter-spacing:.16em;
+    color:var(--muted-2);text-transform:uppercase;line-height:1.9;
+  }
+
+  /* ── 폼 (카드 입력) ─────────────────────────── */
+  .cform .row{margin-bottom:9px;}
+  .cform .row:last-child{margin-bottom:0;}
+  .cform label{
+    display:block;font-size:8.5px;letter-spacing:.18em;color:var(--muted);
+    font-weight:700;text-transform:uppercase;margin-bottom:5px;
+  }
+  .cform label em{font-style:normal;letter-spacing:.02em;text-transform:none;color:var(--muted-2);font-weight:400;margin-left:4px;font-size:8.5px;}
+  .cform .inp,.cform .ta{
+    width:100%;border:1px solid var(--line);border-radius:3px;
+    background:rgba(var(--rgb-paper),.92);color:var(--ink);
+    font-family:inherit;font-size:14px;line-height:1.6;letter-spacing:-.01em;
+    padding:9px 11px;
+  }
+  .cform .ta{resize:none;min-height:46px;}
+  .cform .inp:focus,.cform .ta:focus{outline:none;border-color:var(--sage-soft);background:var(--paper);}
+  .cform .inp::placeholder,.cform .ta::placeholder{color:var(--muted-2);}
+
+  /* ── 빈 상태 ───────────────────────────────── */
+  .empty{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:44px 30px;
+  }
+  .empty .seal{
+    width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+    display:grid;place-items:center;margin-bottom:16px;background:rgba(var(--rgb-paper),.9);
+  }
+  .empty .seal i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);opacity:.85;}
+  .empty h3{font-family:var(--serif);font-weight:500;font-size:15px;margin:0 0 8px;letter-spacing:-.01em;}
+  .empty p{font-size:11.5px;line-height:1.85;color:var(--muted);margin:0 0 18px;}
+  .empty .btn{flex:none;padding:0 22px;min-height:42px;font-size:12px;}
+
+  /* ── 탭바 ──────────────────────────────────── */
+  .tabbar{
+    flex:none;display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line-soft);
+    background:rgba(var(--rgb-paper-2),.97);
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .tab{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    border:0;background:none;padding:7px 4px 5px;cursor:pointer;
+    font-size:10px;letter-spacing:-.01em;color:var(--muted);
+    transition:color .18s;
+  }
+  .tab svg{width:16px;height:16px;stroke-width:1.6;opacity:.85;}
+  .tab::before{
+    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:18px;height:1.5px;border-radius:2px;background:transparent;transition:background .2s;
+  }
+  .tab.on{color:var(--sage-deeper);font-weight:700;}
+  .tab.on svg{opacity:1;}
+  .tab.on::before{background:var(--sage);}
+
+  /* ── 시트 ──────────────────────────────────── */
+  .sheet{
+    position:absolute;inset:0;z-index:80;display:none;align-items:flex-end;
+    background:rgba(var(--rgb-scrim),.42);padding:14px;
+  }
+  .sheet.open{display:flex;}
+  .sheet-box{
+    width:100%;max-height:calc(100% - 26px);overflow-y:auto;
+    background:var(--paper);border-radius:4px 4px 2px 2px;
+    padding:19px 19px calc(17px + env(safe-area-inset-bottom));
+    box-shadow:0 -20px 50px -20px rgba(var(--rgb-char-deep),.5);
+  }
+  .sheet-box h3{font-family:var(--serif);margin:0 0 4px;font-size:14.5px;font-weight:500;}
+  .sheet-box .sheet-sub{margin:0 0 14px;font-size:10px;letter-spacing:.04em;color:var(--muted);}
+  .sheet-actions{display:flex;gap:8px;margin-top:14px;}
+  .sheet-actions .btn{flex:1;}
+  .sheet-actions .btn + .btn{margin-top:0;}
+  .sheet-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);}
+
+  /* ── 토스트 ────────────────────────────────── */
+  .toast{
+    position:absolute;left:50%;top:calc(10px + env(safe-area-inset-top));
+    transform:translate(-50%,-160%);opacity:0;
+    width:calc(100% - 32px);max-width:440px;z-index:90;
+    background:var(--char);color:var(--paper-lit);
+    font-size:12px;line-height:1.6;letter-spacing:-.01em;
+    padding:12px 15px;border-radius:3px;
+    box-shadow:0 14px 34px -14px rgba(var(--rgb-char-deep),.6);
+    display:flex;gap:9px;align-items:flex-start;
+    transition:transform .42s cubic-bezier(.2,.9,.3,1),opacity .3s;
+    pointer-events:none;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1;}
+  .toast svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--sage-soft);}
+
+  @media (max-width:360px){
+    .scroll{padding-left:15px;padding-right:15px;}
+    .setup-cta{margin-left:-15px;margin-right:-15px;padding-left:15px;padding-right:15px;}
+    .setup h1{font-size:22px;}
+    .cell{height:40px;}
+    .pick{min-height:76px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;transition-duration:.001ms !important;}
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MY LIFE PT">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://hnlee103n-dot.github.io/my-life-pt/app.html">
+<meta property="og:title" content="MY LIFE PT — 30일 체크업·매니지먼트">
+<meta property="og:description" content="QR·AI로 뽑은 LIFE CHECK 카드를 들고, 10초 체크업과 30일 플래너, 주간 회고로 30일을 함께 관리합니다.">
+<meta property="og:image" content="https://hnlee103n-dot.github.io/my-life-pt/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MY LIFE PT — 30일 체크업, 웜 린넨 배경에 테라코타 카드 한 장">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MY LIFE PT — 30일 체크업·매니지먼트">
+<meta name="twitter:description" content="QR·AI로 뽑은 LIFE CHECK 카드를 들고, 10초 체크업과 30일 플래너, 주간 회고로 30일을 함께 관리합니다.">
+<meta name="twitter:image" content="https://hnlee103n-dot.github.io/my-life-pt/og-image.png">
+<meta name="twitter:image:alt" content="MY LIFE PT — 30일 체크업, 웜 린넨 배경에 테라코타 카드 한 장">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="appbar">
+    <div class="brand"><b>MY LIFE PT</b><i>30 DAY</i></div>
+    <button class="card-btn" id="cardBtn" type="button" aria-label="내 LIFE CHECK 카드 보기·수정">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.2"/><path d="M3.5 10h17"/></svg>
+      <span id="cardBtnLabel">내 카드</span>
+    </button>
+  </header>
+
+  <main class="stage">
+
+    <!-- 오늘 -->
+    <section class="view active" id="view-today" role="tabpanel" aria-label="오늘 체크업">
+      <div class="scroll" id="todayScroll"></div>
+    </section>
+
+    <!-- 플래너 -->
+    <section class="view" id="view-planner" role="tabpanel" aria-label="플래너 30일">
+      <div class="scroll" id="plannerScroll"></div>
+    </section>
+
+    <!-- 매니지먼트 -->
+    <section class="view" id="view-review" role="tabpanel" aria-label="매니지먼트 주간 회고">
+      <div class="scroll" id="reviewScroll"></div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="화면">
+    <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="today">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 3.2v2M12 18.8v2M3.2 12h2M18.8 12h2M5.8 5.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 5.8l-1.4 1.4M7.2 16.8l-1.4 1.4"/></svg>
+      오늘
+    </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="planner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.6" y="5.2" width="16.8" height="15" rx="1.4"/><path d="M3.6 9.6h16.8M8.2 3.4v3.4M15.8 3.4v3.4"/></svg>
+      플래너
+    </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="review">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5h15"/><path d="M7.5 16.2V9.4M12 16.2V5.2M16.5 16.2v-4.6"/></svg>
+      매니지먼트
+    </button>
+  </nav>
+
+  <!-- 날짜 기록 시트 -->
+  <div class="sheet" id="daySheet" role="dialog" aria-modal="true" aria-labelledby="daySheetTitle">
+    <div class="sheet-box">
+      <h3 id="daySheetTitle">12월 3일 (수)</h3>
+      <p class="sheet-sub" id="daySheetSub">D+3 · 이날의 기록</p>
+      <div class="picks" id="dayPicks"></div>
+      <div class="memo" style="border-top:0;padding-top:12px;">
+        <textarea class="memo-input" id="dayMemo" rows="2" placeholder="한 줄 메모 (선택)"></textarea>
+        <div class="memo-foot">
+          <span class="auto" id="dayAuto">바로 저장됩니다</span>
+          <button class="mini-link" id="dayClear" type="button">이 기록 지우기</button>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn btn-primary" id="dayClose" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIFE CHECK 카드 시트 -->
+  <div class="sheet" id="cardSheet" role="dialog" aria-modal="true" aria-labelledby="cardSheetTitle">
+    <div class="sheet-box">
+      <h3 id="cardSheetTitle">내 LIFE CHECK 카드</h3>
+      <p class="sheet-sub">QR·AI 인터뷰에서 나온 카드를 그대로 옮겨 적어도 됩니다.</p>
+      <div class="cform" id="sheetForm"></div>
+      <div class="sheet-actions">
+        <button class="btn btn-ghost" id="cardCancel" type="button">취소</button>
+        <button class="btn btn-primary" id="cardSave" type="button">저장</button>
+      </div>
+      <div class="sheet-links">
+        <button class="mini-link" id="cardReload" type="button">인터뷰 앱 카드 다시 불러오기</button>
+        <button class="mini-link" id="cardExample" type="button">예시로 채워보기</button>
+        <button class="mini-link" id="cardReset" type="button">모든 기록 지우기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.6L19.5 6.8"/></svg>
+    <span id="toastText"></span>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ══════════════════════════════════════════
+     0. 유틸
+     ══════════════════════════════════════════ */
+  var KEY = 'mylifept_manager_v1';
+  var SRC_KEY = 'mylifept_webapp_v1';
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function keyOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseKey(k) {
+    var p = String(k).split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function today() {
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function todayKey() { return keyOf(today()); }
+  function addDays(d, n) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  }
+  function diffDays(a, b) {
+    var A = parseKey(keyOf(a)), B = parseKey(keyOf(b));
+    return Math.round((B - A) / 86400000);
+  }
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function md(k) {
+    var d = parseKey(k);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+  function mdot(k) {
+    var d = parseKey(k);
+    return (d.getMonth() + 1) + '.' + pad(d.getDate());
+  }
+  function monStart(d) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+    return x;
+  }
+  function clampText(t, n) {
+    t = String(t || '').replace(/\s+/g, ' ').trim();
+    return t.length > n ? t.slice(0, n).trim() + '…' : t;
+  }
+
+  var STATE = {
+    did:  { key: 'did',  emoji: '🌿', label: '했음',  sub: '한 걸음 남김', color: 'sage' },
+    part: { key: 'part', emoji: '🌤️', label: '조금',  sub: '반쯤 이어감', color: 'gold' },
+    rest: { key: 'rest', emoji: '🌙', label: '쉬어감', sub: '쉬어가는 날', color: 'mute' }
+  };
+  var ORDER = ['did', 'part', 'rest'];
+
+  /* ══════════════════════════════════════════
+     1. 상태 · 저장
+     ══════════════════════════════════════════ */
+  function fresh() {
+    return {
+      ver: 1,
+      tab: 'today',
+      card: null,          // { direction, a1, a2, outcome, start, no, dateText, source }
+      cardOpen: false,
+      checkins: {},        // 'YYYY-MM-DD' → { state, memo, at }
+      todos: [],           // { id, text, scope, done, created }
+      reviews: {},         // 'w1'..'w4' → { keep, adjust, next }
+      lastSeen: null
+    };
+  }
+  var S = fresh();
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  }
+  function restore() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) { return false; }
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') { return false; }
+      S = Object.assign(fresh(), o);
+      S.checkins = S.checkins || {};
+      S.todos = S.todos || [];
+      S.reviews = S.reviews || {};
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ── 인터뷰 앱 카드 읽기 ─────────────────── */
+  function readSourceCard() {
+    try {
+      var raw = localStorage.getItem(SRC_KEY);
+      if (!raw) { return null; }
+      var o = JSON.parse(raw);
+      if (!o || !o.cards || !o.cards.length) { return null; }
+      return o.cards[o.cards.length - 1];
+    } catch (e) { return null; }
+  }
+  function parseDotDate(t) {
+    var m = String(t || '').match(/(\d{4})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})/);
+    if (!m) { return null; }
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return isNaN(d.getTime()) ? null : keyOf(d);
+  }
+  function cardFromSource(c) {
+    var start = parseDotDate(c.date) || todayKey();
+    var build = String(c.build || '').trim();
+    var keep = String(c.keep || '').trim();
+    return {
+      direction: String(c.headline || build || '').trim(),
+      a1: build,
+      a2: keep,
+      outcome: String(c.change || '').trim() || '30일 뒤, 이 한 가지가 하루에 자연스럽게 남아 있는 것',
+      start: start,
+      no: c.no == null ? null : c.no,
+      dateText: c.date || '',
+      source: 'interview'
+    };
+  }
+
+  /* ══════════════════════════════════════════
+     2. 날짜 계산
+     ══════════════════════════════════════════ */
+  function cardStart() {
+    return S.card && S.card.start ? parseKey(S.card.start) : today();
+  }
+  function windowKeys() {
+    var s = cardStart(), out = [];
+    for (var i = 0; i < 30; i++) { out.push(keyOf(addDays(s, i))); }
+    return out;
+  }
+  function dayNum(k) {           // 시작일 = 1일차
+    return diffDays(cardStart(), parseKey(k)) + 1;
+  }
+  function dLabel(k) {
+    var n = dayNum(k);
+    if (n < 1) { return 'D' + n; }
+    if (n > 30) { return 'D+30'; }
+    return 'D+' + (n - 1);
+  }
+  function inWindow(k) {
+    var n = dayNum(k);
+    return n >= 1 && n <= 30;
+  }
+  function weekNoOf(k) {
+    var n = dayNum(k);
+    if (n < 1) { return 1; }
+    return Math.min(4, Math.floor((n - 1) / 7) + 1);
+  }
+  function weekRange(w) {
+    var s = cardStart();
+    var from = addDays(s, (w - 1) * 7);
+    var to = w === 4 ? addDays(s, 29) : addDays(s, w * 7 - 1);
+    return { from: from, to: to };
+  }
+  function checkin(k) { return S.checkins[k] || null; }
+  function stateOf(k) {
+    var c = checkin(k);
+    return c && STATE[c.state] ? c.state : null;
+  }
+  function countIn(keys) {
+    var n = { did: 0, part: 0, rest: 0, any: 0 };
+    keys.forEach(function (k) {
+      var st = stateOf(k);
+      if (st) { n[st]++; n.any++; }
+    });
+    return n;
+  }
+  function streak() {
+    var n = 0, d = today(), st = stateOf(todayKey());
+    if (!st) { d = addDays(d, -1); }
+    while (true) {
+      if (!stateOf(keyOf(d))) { break; }
+      n++;
+      d = addDays(d, -1);
+      if (n > 400) { break; }
+    }
+    return n;
+  }
+
+  /* ══════════════════════════════════════════
+     3. 카드 폼
+     ══════════════════════════════════════════ */
+  function cformHTML(v) {
+    v = v || {};
+    var start = v.start || todayKey();
+    return '' +
+      '<div class="row"><label for="f-direction">이번 달 방향</label>' +
+        '<textarea class="ta" id="f-direction" data-k="direction" rows="2" placeholder="예: 몸이 먼저, 나머지는 그다음">' + esc(v.direction || '') + '</textarea></div>' +
+      '<div class="row"><label for="f-a1">핵심 액션 1</label>' +
+        '<input class="inp" id="f-a1" data-k="a1" type="text" placeholder="예: 평일 아침 20분 걷기" value="' + esc(v.a1 || '') + '"></div>' +
+      '<div class="row"><label for="f-a2">핵심 액션 2 <em>선택</em></label>' +
+        '<input class="inp" id="f-a2" data-k="a2" type="text" placeholder="예: 11시 30분에 눕기" value="' + esc(v.a2 || '') + '"></div>' +
+      '<div class="row"><label for="f-outcome">30일 후 변화</label>' +
+        '<textarea class="ta" id="f-outcome" data-k="outcome" rows="2" placeholder="예: 30일 뒤 계단이 덜 힘들어져 있는 것">' + esc(v.outcome || '') + '</textarea></div>' +
+      '<div class="row"><label for="f-start">시작일</label>' +
+        '<input class="inp" id="f-start" data-k="start" type="date" value="' + esc(start) + '"></div>';
+  }
+  function readCform(root) {
+    var o = {};
+    all('[data-k]', root).forEach(function (el) {
+      o[el.getAttribute('data-k')] = String(el.value || '').trim();
+    });
+    return o;
+  }
+  function validCard(o) {
+    return !!(o.direction || o.a1);
+  }
+
+  /* ══════════════════════════════════════════
+     4. 공통 조각
+     ══════════════════════════════════════════ */
+  var ICO_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.6L19.5 6.8"/></svg>';
+  var ICO_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+
+  function toast(msg) {
+    var t = $('#toast');
+    $('#toastText').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+
+  function cardSummaryHTML(compact) {
+    if (!S.card) { return ''; }
+    var c = S.card;
+    var start = c.start || todayKey();
+    var n = dayNum(todayKey());
+    var dTxt = n < 1 ? 'D' + n : (n > 30 ? 'D+30' : 'D+' + (n - 1));
+    var rangeTo = keyOf(addDays(parseKey(start), 29));
+    var acts = '';
+    if (c.a1) {
+      acts += '<li><span class="act-mark">①</span><span class="act-text">' + esc(c.a1) + '</span></li>';
+    }
+    if (c.a2) {
+      acts += '<li><span class="act-mark">②</span><span class="act-text">' + esc(c.a2) + '</span></li>';
+    }
+    var open = S.cardOpen;
+    var inline = '';
+    if (!open) {
+      var parts = [];
+      if (c.a1) { parts.push('<span class="ia">①</span>' + esc(c.a1)); }
+      if (c.a2) { parts.push('<span class="ia">②</span>' + esc(c.a2)); }
+      inline = '<p class="act-inline">' + (parts.join('<span class="sep">·</span>') || '<span style="color:var(--muted)">아직 핵심 액션을 정하지 않았어요</span>') + '</p>';
+    }
+    return '' +
+    '<div class="lifecard' + (open ? '' : ' compact') + '" id="lifecard">' +
+      '<div class="card-top">' +
+        '<span class="card-kicker">LIFE CHECK</span>' +
+        '<span class="card-no">' + (c.no ? '#' + esc(String(c.no).length < 3 ? String(c.no).padStart(3, '0') : c.no) : '나의 카드') + '</span>' +
+      '</div>' +
+      (open ? '<div class="card-date">' + (c.dateText ? esc(c.dateText) + ' · ' : '') + '30일 여정</div>' +
+      '<div class="card-orn"><span></span><i></i></div>' : '') +
+      '<p class="card-headline' + (open ? '' : ' clamp') + '">' + esc(c.direction || '이번 달 방향을 적어 주세요') + '</p>' +
+      (open
+        ? '<div class="card-block"><h4>핵심 액션</h4><ul class="act-list">' + (acts || '<li><span class="act-text" style="color:var(--muted)">아직 정하지 않았어요</span></li>') + '</ul></div>' +
+          '<div class="card-block"><h4>30일 후 변화</h4><p class="soft">' + esc(c.outcome || '아직 적지 않았어요') + '</p></div>'
+        : inline) +
+      '<div class="card-foot"><span>' + esc(mdot(start)) + ' – ' + esc(mdot(rangeTo)) + '</span><b>' + dTxt + ' · ' + Math.max(1, Math.min(30, n)) + '/30</b></div>' +
+      '<button class="card-toggle' + (open ? ' up' : '') + '" id="cardToggle" type="button">' +
+        '<span>' + (open ? '접기' : '펼치기') + '</span>' + ICO_DOWN +
+      '</button>' +
+    '</div>' +
+    '<div class="card-tools">' +
+      '<span style="font-size:9.5px;color:var(--muted-2);letter-spacing:.02em">' + (c.source === 'interview' ? '인터뷰 앱 카드에서 불러옴' : '직접 입력한 카드') + '</span>' +
+      '<button class="edit-link" id="cardEdit" type="button">카드 수정</button>' +
+    '</div>';
+  }
+
+  function cardStripHTML() {
+    if (!S.card) { return ''; }
+    var c = S.card;
+    var n = dayNum(todayKey());
+    var dTxt = n < 1 ? 'D' + n : (n > 30 ? 'D+30' : 'D+' + (n - 1));
+    var acts = [c.a1, c.a2].filter(Boolean).join(' · ');
+    return '' +
+      '<button class="strip" id="stripBtn" type="button" aria-label="내 LIFE CHECK 카드 보기">' +
+        '<span class="strip-k">LIFE CHECK</span>' +
+        '<span class="strip-t">' + esc(acts || c.direction || '') + '</span>' +
+        '<b>' + dTxt + '</b>' +
+      '</button>';
+  }
+
+  function wireStrip() {
+    var b = $('#stripBtn');
+    if (b) { b.addEventListener('click', openCardSheet); }
+  }
+
+  function lockedHTML(where) {
+    return '' +
+      '<div class="empty">' +
+        '<div class="seal"><i></i></div>' +
+        '<h3>먼저 내 카드가 필요해요</h3>' +
+        '<p>' + where + '는 LIFE CHECK 카드에서<br>시작합니다. QR·AI 인터뷰에서 나온 카드를<br>한 번만 옮겨 적으면 됩니다.</p>' +
+        '<button class="btn btn-primary" id="goSetup" type="button">카드 채우기</button>' +
+      '</div>';
+  }
+
+  /* ══════════════════════════════════════════
+     5. 오늘 뷰
+     ══════════════════════════════════════════ */
+  function renderToday() {
+    var host = $('#todayScroll');
+    if (!S.card) { host.innerHTML = setupHTML(); wireSetup(); return; }
+
+    var tk = todayKey();
+    var cur = checkin(tk);
+    var n = dayNum(tk);
+    var dTxt = n < 1 ? 'D' + n : (n > 30 ? 'D+30' : 'D+' + (n - 1));
+    var dayLabel = n < 1 ? '시작까지 ' + Math.abs(n) + '일' : (n > 30 ? '30일을 지났어요' : '30일 중 ' + n + '일째');
+
+    var picks = ORDER.map(function (k) {
+      var st = STATE[k];
+      return '<button class="pick' + (cur && cur.state === k ? ' on' : '') + '" type="button" data-pick="' + k + '" aria-pressed="' + (cur && cur.state === k ? 'true' : 'false') + '">' +
+        '<em>' + st.emoji + '</em><b>' + st.label + '</b><span>' + st.sub + '</span></button>';
+    }).join('');
+
+    var savedLine;
+    if (cur && cur.state) {
+      var msg = {
+        did: '오늘 한 걸음 남겼어요. 이 정도면 충분합니다.',
+        part: '조금이라도 이어진 날이에요. 그것도 기록입니다.',
+        rest: '쉬어가는 것도 30일의 일부예요. 내일 다시 이어가면 됩니다.'
+      }[cur.state] || '오늘 기록을 남겼어요.';
+      savedLine = '<div class="saved-line">' + ICO_CHECK + '<span>' + esc(msg) + '</span></div>';
+    } else if (cur && cur.memo) {
+      savedLine = '<div class="saved-line empty"><span>메모는 저장돼 있어요. 오늘 상태도 하나 골라 주세요.</span></div>';
+    } else {
+      savedLine = '<div class="saved-line empty"><span>10초면 충분해요. 하나만 골라 주세요.</span></div>';
+    }
+
+    // 이번 주 월~일
+    var ws = monStart(today());
+    var wdHtml = '';
+    for (var i = 0; i < 7; i++) {
+      var d = addDays(ws, i);
+      var k = keyOf(d);
+      var st = stateOf(k);
+      var cls = 'wd' + (k === tk ? ' today' : '') + (!inWindow(k) ? ' out' : '');
+      wdHtml += '<div class="' + cls + '">' +
+        '<span class="lb">' + WD[d.getDay()] + '</span>' +
+        '<span class="d ' + (st || '') + '">' + d.getDate() + '</span></div>';
+    }
+    var wc = countIn([0,1,2,3,4,5,6].map(function (i) { return keyOf(addDays(ws, i)); }));
+
+    host.innerHTML = '' +
+      '<div class="view-head"><h2>오늘</h2><span class="sub">' + dTxt + ' · ' + dayLabel + '</span></div>' +
+      cardSummaryHTML() +
+
+      '<div class="sec">' +
+        '<div class="sec-head"><span class="k">Today Check</span><span class="n">10초</span></div>' +
+        '<h3 class="sec-title">오늘의 10초 체크업</h3>' +
+        '<div class="panel">' +
+          '<div class="picks" id="picks">' + picks + '</div>' +
+          savedLine +
+          '<div class="memo">' +
+            '<textarea class="memo-input" id="memo" rows="2" placeholder="한 줄 메모 (선택) · 예: 아침에 20분 걸었어요">' + esc(cur ? cur.memo || '' : '') + '</textarea>' +
+            '<div class="memo-foot"><span class="auto" id="memoAuto">입력하면 바로 저장됩니다</span>' +
+            '<button class="mini-link" id="clearToday" type="button"' + (cur ? '' : ' hidden') + '>오늘 기록 지우기</button></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="sec">' +
+        '<div class="sec-head"><span class="k">This Week</span><span class="n">' + wc.any + '/7일 기록</span></div>' +
+        '<div class="panel" style="padding-top:12px">' +
+          '<div class="week" style="border-top:0;padding-top:0;margin-top:0">' + wdHtml + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<p class="micro" style="text-transform:none;letter-spacing:.02em">기록은 이 기기에만 저장됩니다 · MY LIFE PT 30 DAY</p>';
+
+    wireToday();
+  }
+
+  function setupHTML() {
+    return '' +
+      '<div class="setup">' +
+        '<div class="kicker"><span class="rule"></span><span>30 Day Management</span><span class="rule"></span></div>' +
+        '<div class="badge">MY LIFE PT — 30 DAY</div>' +
+        '<h1>이번 30일,<br><span class="thin">무엇 하나에 걸어 볼까요</span></h1>' +
+        '<p class="lead">QR·AI 인터뷰에서 뽑은 LIFE CHECK 카드가 있으면<br>그대로 옮겨 적으면 됩니다.</p>' +
+        '<div class="orn"><span></span><i></i><span></span></div>' +
+        '<div class="panel">' +
+          '<div class="panel-head"><span class="card-kicker">LIFE CHECK</span><span class="tag sage">1단계 설정</span></div>' +
+          '<div class="cform" id="setupForm">' + cformHTML({ start: todayKey() }) + '</div>' +
+        '</div>' +
+        '<div class="setup-cta">' +
+          '<button class="btn btn-primary" id="setupSave" type="button">이 카드로 30일 시작하기</button>' +
+          '<button class="btn btn-ghost" id="setupExample" type="button">예시로 채워보기</button>' +
+        '</div>' +
+        '<p class="micro">입력한 내용은 이 기기에만 저장됩니다</p>' +
+      '</div>';
+  }
+
+  function wireSetup() {
+    var ex = $('#setupExample');
+    if (ex) {
+      ex.addEventListener('click', function () {
+        var form = $('#setupForm');
+        var v = exampleCard();
+        form.innerHTML = cformHTML(v);
+        toast('예시를 채웠어요. 마음에 안 드는 부분은 고쳐 주세요.');
+      });
+    }
+    var sv = $('#setupSave');
+    if (sv) {
+      sv.addEventListener('click', function () {
+        var o = readCform($('#setupForm'));
+        if (!validCard(o)) { toast('이번 달 방향이나 핵심 액션을 한 줄 적어 주세요.'); return; }
+        o.start = o.start || todayKey();
+        o.source = 'manual';
+        S.card = o;
+        S.cardOpen = false;
+        save();
+        renderAll();
+        toast('30일 여정을 시작합니다 🌿');
+      });
+    }
+  }
+
+  function wireToday() {
+    var tg = $('#cardToggle');
+    if (tg) {
+      tg.addEventListener('click', function () {
+        S.cardOpen = !S.cardOpen; save(); renderToday();
+      });
+    }
+    var ed = $('#cardEdit');
+    if (ed) { ed.addEventListener('click', function () { openCardSheet(); }); }
+
+    all('#picks [data-pick]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        setCheckin(todayKey(), b.getAttribute('data-pick'), null, true);
+      });
+    });
+
+    var memo = $('#memo');
+    if (memo) {
+      var t;
+      memo.addEventListener('input', function () {
+        clearTimeout(t);
+        t = setTimeout(function () {
+          var k = todayKey();
+          var st = stateOf(k);
+          if (!st) {
+            if (String(memo.value || '').trim()) {
+              // 메모만 먼저 적은 경우: 상태는 비워 두고 메모만 보관
+              S.checkins[k] = { state: null, memo: memo.value.trim(), at: Date.now() };
+              save();
+              $('#memoAuto').textContent = '메모 저장됨';
+            }
+            return;
+          }
+          S.checkins[k] = { state: st, memo: memo.value.trim(), at: Date.now() };
+          save();
+          $('#memoAuto').textContent = '저장됨 ✓';
+        }, 420);
+      });
+      memo.addEventListener('blur', function () {
+        var k = todayKey();
+        var c = S.checkins[k];
+        if (c && !c.memo && !String(memo.value || '').trim()) {
+          if (!c.state) { delete S.checkins[k]; save(); }
+        }
+      });
+    }
+
+    var cl = $('#clearToday');
+    if (cl) {
+      cl.addEventListener('click', function () {
+        delete S.checkins[todayKey()];
+        save(); renderToday();
+        toast('오늘 기록을 지웠어요.');
+      });
+    }
+  }
+
+  function setCheckin(k, st, memo, rerender) {
+    var prev = S.checkins[k] || {};
+    S.checkins[k] = {
+      state: st,
+      memo: memo == null ? (prev.memo || '') : memo,
+      at: Date.now()
+    };
+    save();
+    if (rerender === 'day') { renderDaySheet(); }
+    else { renderToday(); renderPlanner(); renderReview(); }
+    if (rerender === true) {
+      toast({
+        did: '오늘 했음으로 남겼어요 🌿',
+        part: '조금 이어간 날로 남겼어요 🌤️',
+        rest: '쉬어간 날로 남겼어요 🌙'
+      }[st] || '기록했어요');
+    }
+  }
+
+  /* ══════════════════════════════════════════
+     6. 플래너 뷰
+     ══════════════════════════════════════════ */
+  function renderPlanner() {
+    var host = $('#plannerScroll');
+    if (!S.card) { host.innerHTML = lockedHTML('플래너'); wireLocked(); return; }
+
+    var keys = windowKeys();
+    var tk = todayKey();
+    var start = cardStart();
+    var end = addDays(start, 29);
+    var counts = countIn(keys);
+
+    // 달력: 시작일이 속한 주 월요일부터
+    var gridStart = monStart(start);
+    var lastSunday = addDays(monStart(end), 6);
+    var days = diffDays(gridStart, lastSunday) + 1;
+    var cells = '';
+    var head = ['월','화','수','목','금','토','일'].map(function (w) { return '<span>' + w + '</span>'; }).join('');
+
+    for (var i = 0; i < days; i++) {
+      var d = addDays(gridStart, i);
+      var k = keyOf(d);
+      var st = stateOf(k);
+      var win = inWindow(k);
+      var cls = ['cell'];
+      if (st && win) { cls.push(st); }
+      if (k === tk && win) { cls.push('today'); }
+      if (!win) { cls.push('future'); }
+      var mo = (d.getDate() === 1 || i === 0) ? '<span class="mo">' + (d.getMonth() + 1) + '월</span>' : '';
+      if (win) {
+        cells += '<button class="' + cls.join(' ') + '" type="button" data-day="' + k + '" aria-label="' + md(k) + '">' +
+          mo + '<span class="dn">' + d.getDate() + '</span><i class="dd"></i></button>';
+      } else {
+        cells += '<div class="cell blank" aria-hidden="true"></div>';
+      }
+    }
+
+    host.innerHTML = '' +
+      '<div class="view-head"><h2>플래너</h2><span class="sub">30일</span></div>' +
+      cardStripHTML() +
+
+      '<div class="sec">' +
+        '<div class="cal-top"><b>' + md(keyOf(start)) + ' – ' + md(keyOf(end)) + '</b>' +
+          '<span>' + mdot(keyOf(start)) + ' – ' + mdot(keyOf(end)) + '</span></div>' +
+        '<div class="panel" style="padding:14px 12px 12px">' +
+          '<div class="cal-head">' + head + '</div>' +
+          '<div class="cal">' + cells + '</div>' +
+          '<div class="legend">' +
+            '<span><i class="did"></i>했음</span><span><i class="part"></i>조금</span><span><i class="rest"></i>쉬어감</span><span><i class="none"></i>기록 없음</span>' +
+          '</div>' +
+          '<div class="sum-row"><b>' + counts.any + '일<span style="font-size:10px;color:var(--muted);font-family:var(--sans)"> / 30일 기록</span></b>' +
+            '<span>했음 ' + counts.did + ' · 조금 ' + counts.part + ' · 쉬어감 ' + counts.rest + '</span></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="sec">' +
+        '<div class="sec-head"><span class="k">Mini To-do</span><span class="n">' + todoCount() + '</span></div>' +
+        '<h3 class="sec-title">핵심 액션에 붙여 둘 할 일</h3>' +
+        '<div class="panel">' +
+          '<div class="scope" id="scope">' +
+            '<button type="button" data-scope="today" class="on">오늘</button>' +
+            '<button type="button" data-scope="week">이번 주</button>' +
+          '</div>' +
+          '<form class="todo-form" id="todoForm" autocomplete="off">' +
+            '<input id="todoInput" type="text" placeholder="예: 운동화 꺼내 놓기" aria-label="할 일 입력" enterkeyhint="done">' +
+            '<button type="submit" aria-label="추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' +
+          '</form>' +
+          '<div id="todoLists">' + todoListsHTML() + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<p class="micro" style="text-transform:none;letter-spacing:.02em">날짜를 누르면 그날 기록을 고칠 수 있어요</p>';
+
+    wirePlanner();
+  }
+
+  function todoCount() {
+    var open = S.todos.filter(function (t) { return !t.done; }).length;
+    return open ? '남은 ' + open + '개' : '모두 완료';
+  }
+  function todoListsHTML() {
+    function group(scope, label) {
+      var list = S.todos.filter(function (t) { return t.scope === scope; });
+      if (!list.length) { return ''; }
+      list.sort(function (a, b) { return (a.done ? 1 : 0) - (b.done ? 1 : 0); });
+      var items = list.map(function (t) {
+        return '<div class="todo' + (t.done ? ' done' : '') + '" data-todo="' + esc(t.id) + '">' +
+          '<button class="box' + (t.done ? ' on' : '') + '" type="button" data-toggle="' + esc(t.id) + '" aria-label="완료 표시" aria-pressed="' + (t.done ? 'true' : 'false') + '">' + ICO_CHECK + '</button>' +
+          '<span class="tx">' + esc(t.text) + '</span>' +
+          '<button class="del" type="button" data-del="' + esc(t.id) + '" aria-label="삭제">×</button>' +
+        '</div>';
+      }).join('');
+      return '<div class="todo-group"><div class="tg-head">' + label + '</div>' + items + '</div>';
+    }
+    var html = group('today', '오늘') + group('week', '이번 주');
+    if (!html) {
+      return '<div class="todo-empty">아직 할 일이 없어요.<br>핵심 액션을 오늘 할 수 있는 크기로 잘라 적어 보세요.</div>';
+    }
+    return html;
+  }
+
+  function wirePlanner() {
+    wireStrip();
+    var tg = $('#cardToggle');
+    if (tg) {
+      tg.addEventListener('click', function () { S.cardOpen = !S.cardOpen; save(); renderPlanner(); });
+    }
+    var ed = $('#cardEdit');
+    if (ed) { ed.addEventListener('click', openCardSheet); }
+
+    all('[data-day]').forEach(function (b) {
+      b.addEventListener('click', function () { openDaySheet(b.getAttribute('data-day')); });
+    });
+
+    var scope = 'today';
+    all('#scope [data-scope]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        scope = b.getAttribute('data-scope');
+        all('#scope [data-scope]').forEach(function (x) { x.classList.toggle('on', x === b); });
+      });
+    });
+
+    var form = $('#todoForm');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = $('#todoInput');
+        var text = String(inp.value || '').trim();
+        if (!text) { return; }
+        S.todos.push({
+          id: 't' + Date.now() + Math.floor(Math.random() * 999),
+          text: text,
+          scope: scope,
+          done: false,
+          created: todayKey()
+        });
+        save();
+        inp.value = '';
+        $('#todoLists').innerHTML = todoListsHTML();
+        $('#todoLists').scrollIntoView({ block: 'nearest' });
+        wireTodos();
+        refreshTodoCount();
+      });
+    }
+    wireTodos();
+  }
+
+  function refreshTodoCount() {
+    var n = $('#view-planner .sec-head .n');
+    if (n && $('#view-planner').classList.contains('active')) { n.textContent = todoCount(); }
+  }
+
+  function wireTodos() {
+    all('#todoLists [data-toggle]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-toggle');
+        S.todos.forEach(function (t) { if (t.id === id) { t.done = !t.done; } });
+        save();
+        $('#todoLists').innerHTML = todoListsHTML();
+        wireTodos();
+        refreshTodoCount();
+      });
+    });
+    all('#todoLists [data-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-del');
+        S.todos = S.todos.filter(function (t) { return t.id !== id; });
+        save();
+        $('#todoLists').innerHTML = todoListsHTML();
+        wireTodos();
+        refreshTodoCount();
+      });
+    });
+  }
+
+  /* ── 날짜 시트 ───────────────────────────── */
+  var dayKeyOpen = null;
+
+  function openDaySheet(k) {
+    dayKeyOpen = k;
+    renderDaySheet();
+    $('#daySheet').classList.add('open');
+  }
+  function renderDaySheet() {
+    var k = dayKeyOpen;
+    if (!k) { return; }
+    var d = parseKey(k);
+    var cur = checkin(k);
+    $('#daySheetTitle').textContent = md(k) + ' (' + WD[d.getDay()] + ')';
+    $('#daySheetSub').textContent = dLabel(k) + ' · ' + (dayNum(k) > 0 ? dayNum(k) + '일차' : '여정 밖') + (cur && cur.memo ? ' · 메모 있음' : '');
+    $('#dayPicks').innerHTML = ORDER.map(function (st) {
+      var s = STATE[st];
+      return '<button class="pick' + (cur && cur.state === st ? ' on' : '') + '" type="button" data-dpick="' + st + '" aria-pressed="' + (cur && cur.state === st ? 'true' : 'false') + '">' +
+        '<em>' + s.emoji + '</em><b>' + s.label + '</b><span>' + s.sub + '</span></button>';
+    }).join('');
+    $('#dayMemo').value = cur ? cur.memo || '' : '';
+    all('#dayPicks [data-dpick]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var st = b.getAttribute('data-dpick');
+        var prev = S.checkins[k] || {};
+        if (prev.state === st) {
+          if (prev.memo) { S.checkins[k] = { state: null, memo: prev.memo, at: Date.now() }; }
+          else { delete S.checkins[k]; }
+          save();
+          renderDaySheet(); renderToday(); renderPlanner(); renderReview();
+          return;
+        }
+        setCheckin(k, st, $('#dayMemo').value, 'day');
+        renderToday(); renderPlanner(); renderReview();
+      });
+    });
+  }
+
+  /* ══════════════════════════════════════════
+     7. 매니지먼트 뷰
+     ══════════════════════════════════════════ */
+  function renderReview() {
+    var host = $('#reviewScroll');
+    if (!S.card) { host.innerHTML = lockedHTML('주간 회고'); wireLocked(); return; }
+
+    var keys = windowKeys();
+    var counts = countIn(keys);
+    var curWeek = weekNoOf(todayKey());
+    var st = streak();
+
+    var cards = '';
+    for (var w = 1; w <= 4; w++) {
+      var r = weekRange(w);
+      var wkeys = [];
+      for (var i = 0; i < 7; i++) {
+        var k = keyOf(addDays(r.from, i));
+        if (inWindow(k)) { wkeys.push(k); }
+      }
+      var wc = countIn(wkeys);
+      var bars = wkeys.map(function (k) {
+        var s = stateOf(k);
+        return '<i class="' + (s || '') + '"></i>';
+      }).join('');
+      var rv = S.reviews['w' + w] || {};
+      cards += '' +
+      '<div class="review-card' + (w === curWeek ? ' now' : '') + '">' +
+        '<div class="wk-top"><b>' + w + '주차' + (w === curWeek ? ' <span class="tag sage" style="font-size:8px;vertical-align:1px">이번 주</span>' : '') + '</b>' +
+          '<span>' + mdot(keyOf(r.from)) + ' – ' + mdot(keyOf(r.to)) + '</span></div>' +
+        '<div class="wk-bar">' + bars + '</div>' +
+        '<div class="wk-stats"><span>' + wc.any + '/' + wkeys.length + '일</span><span>했음 <b>' + wc.did + '</b></span><span>조금 <b>' + wc.part + '</b></span><span>쉬어감 <b>' + wc.rest + '</b></span></div>' +
+        '<div class="field"><label for="keep-' + w + '">Keep <em>잘 이어진 것</em></label>' +
+          '<textarea id="keep-' + w + '" data-rv="w' + w + '" data-f="keep" rows="2" placeholder="예: 아침에 운동화부터 신는 것">' + esc(rv.keep || '') + '</textarea>' +
+          '<div class="foot"><span data-saved="w' + w + '"></span></div></div>' +
+        '<div class="field"><label for="adjust-' + w + '">Adjust <em>조정할 것</em></label>' +
+          '<textarea id="adjust-' + w + '" data-rv="w' + w + '" data-f="adjust" rows="2" placeholder="예: 야근한 날은 저녁 산책으로 바꾸기">' + esc(rv.adjust || '') + '</textarea></div>' +
+        '<div class="field"><label for="next-' + w + '">다음 주 한 줄</label>' +
+          '<textarea id="next-' + w + '" data-rv="w' + w + '" data-f="next" rows="2" placeholder="예: 3번만 걸어도 성공">' + esc(rv.next || '') + '</textarea></div>' +
+      '</div>';
+    }
+
+    host.innerHTML = '' +
+      '<div class="view-head"><h2>매니지먼트</h2><span class="sub">주간 회고</span></div>' +
+      cardStripHTML() +
+
+      '<div class="panel" style="padding:14px 15px">' +
+        '<div class="sum-row" style="border-top:0;margin-top:0;padding-top:0">' +
+          '<b>' + counts.any + '일<span style="font-size:10px;color:var(--muted);font-family:var(--sans)"> / 30일 기록</span></b>' +
+          '<span>연속 ' + st + '일</span>' +
+        '</div>' +
+        '<div class="wk-bar" style="margin-top:9px">' +
+          keys.map(function (k) { var s = stateOf(k); return '<i class="' + (s || '') + '"></i>'; }).join('') +
+        '</div>' +
+        '<div class="wk-stats" style="margin-top:8px">' +
+          '<span>했음 <b>' + counts.did + '</b></span><span>조금 <b>' + counts.part + '</b></span><span>쉬어감 <b>' + counts.rest + '</b></span>' +
+          '<span>' + dLabel(todayKey()) + '</span>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="sec">' +
+        '<div class="sec-head"><span class="k">Weekly Review</span><span class="n">1–4주차</span></div>' +
+        '<h3 class="sec-title">한 주를 세 줄로 남겨요</h3>' +
+        cards +
+      '</div>' +
+
+      '<div class="copy-wrap">' +
+        '<button class="btn btn-primary" id="copySummary" type="button">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.6"/><path d="M15 5.6A1.6 1.6 0 0 0 13.4 4H5.6A1.6 1.6 0 0 0 4 5.6v7.8A1.6 1.6 0 0 0 5.6 15"/></svg>' +
+          '<span id="copyLabel">AI 피드백용 요약 복사</span>' +
+        '</button>' +
+        '<p class="copy-note">복사한 내용을 ChatGPT의 <b>MY LIFE AI</b>에 붙여넣으면,<br>이번 주에 이어갈 것과 조정할 것 한 가지씩을 짚어 줍니다.</p>' +
+      '</div>' +
+
+      '<p class="micro" style="text-transform:none;letter-spacing:.02em">회고는 입력하는 대로 자동 저장됩니다</p>';
+
+    wireReview();
+  }
+
+  function wireReview() {
+    wireStrip();
+    var t;
+    all('[data-rv]').forEach(function (ta) {
+      ta.addEventListener('input', function () {
+        var key = ta.getAttribute('data-rv');
+        var f = ta.getAttribute('data-f');
+        S.reviews[key] = S.reviews[key] || {};
+        S.reviews[key][f] = ta.value;
+        clearTimeout(t);
+        t = setTimeout(function () {
+          save();
+          var mark = $('[data-saved="' + key + '"]');
+          if (mark) {
+            mark.textContent = '저장됨 ✓';
+            setTimeout(function () { if (mark.textContent === '저장됨 ✓') { mark.textContent = ''; } }, 1600);
+          }
+        }, 380);
+      });
+    });
+
+    var cp = $('#copySummary');
+    if (cp) {
+      cp.addEventListener('click', function () {
+        var text = summaryText();
+        copyText(text).then(function (ok) {
+          if (ok) {
+            cp.classList.add('is-copied');
+            $('#copyLabel').textContent = '복사했어요 ✓';
+            toast('MY LIFE AI에 붙여넣어 보세요.');
+            setTimeout(function () {
+              cp.classList.remove('is-copied');
+              $('#copyLabel').textContent = 'AI 피드백용 요약 복사';
+            }, 2600);
+          } else {
+            toast('복사가 막혔어요. 길게 눌러 직접 복사해 주세요.');
+          }
+        });
+      });
+    }
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-2000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(!!ok);
+        } catch (e) { resolve(false); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  function summaryText() {
+    var c = S.card || {};
+    var keys = windowKeys();
+    var counts = countIn(keys);
+    var n = dayNum(todayKey());
+    var L = [];
+    L.push('MY LIFE PT — 30일 체크업 기록');
+    L.push('기간: ' + mdot(keyOf(cardStart())) + ' – ' + mdot(keyOf(addDays(cardStart(), 29))) + ' (' + dLabel(todayKey()) + ')');
+    L.push('이번 달 방향: ' + (c.direction || '-'));
+    L.push('핵심 액션: ' + [c.a1, c.a2].filter(Boolean).join(' / ') || '-');
+    L.push('30일 후 변화: ' + (c.outcome || '-'));
+    L.push('');
+    L.push('■ 체크업 · ' + counts.any + '일 / 30일');
+    L.push('했음 ' + counts.did + ' · 조금 ' + counts.part + ' · 쉬어감 ' + counts.rest + ' · 연속 ' + streak() + '일');
+    var ws = monStart(today());
+    var weekLine = [];
+    for (var i = 0; i < 7; i++) {
+      var k = keyOf(addDays(ws, i));
+      var st = stateOf(k);
+      weekLine.push(WD[addDays(ws, i).getDay()] + ' ' + (st ? STATE[st].label : '—'));
+    }
+    L.push('이번 주: ' + weekLine.join(' / '));
+
+    var memos = Object.keys(S.checkins).sort().filter(function (k) {
+      return S.checkins[k] && S.checkins[k].memo;
+    });
+    if (memos.length) {
+      L.push('');
+      L.push('■ 한 줄 메모');
+      memos.slice(-12).forEach(function (k) {
+        var st = STATE[S.checkins[k].state];
+        L.push(mdot(k) + ' ' + (st ? '(' + st.label + ') ' : '') + S.checkins[k].memo);
+      });
+    }
+
+    var openTodos = S.todos.filter(function (t) { return !t.done; });
+    if (S.todos.length) {
+      L.push('');
+      L.push('■ 할 일 · 완료 ' + (S.todos.length - openTodos.length) + ' / ' + S.todos.length);
+      S.todos.forEach(function (t) {
+        L.push((t.done ? '[x] ' : '[ ] ') + t.text + (t.scope === 'week' ? ' (이번 주)' : ''));
+      });
+    }
+
+    var rvLines = [];
+    for (var w = 1; w <= 4; w++) {
+      var rv = S.reviews['w' + w];
+      if (!rv) { continue; }
+      if (!(rv.keep || rv.adjust || rv.next)) { continue; }
+      var r = weekRange(w);
+      rvLines.push(w + '주차 (' + mdot(keyOf(r.from)) + '–' + mdot(keyOf(r.to)) + ')');
+      if (rv.keep) { rvLines.push('  Keep: ' + rv.keep); }
+      if (rv.adjust) { rvLines.push('  Adjust: ' + rv.adjust); }
+      if (rv.next) { rvLines.push('  다음 주: ' + rv.next); }
+    }
+    if (rvLines.length) {
+      L.push('');
+      L.push('■ 주간 회고');
+      L.push.apply(L, rvLines);
+    }
+
+    L.push('');
+    L.push('MY LIFE AI에게: 위 기록을 보고, 이번 주에 이어갈 것 하나와 조정할 것 하나만 짚어 주세요. 잘한 점을 늘어놓기보다 다음 한 걸음을 분명히 정해 주세요.');
+    return L.join('\n');
+  }
+
+  /* ══════════════════════════════════════════
+     8. 카드 시트 · 공통
+     ══════════════════════════════════════════ */
+  function openCardSheet() {
+    var v = S.card || { start: todayKey() };
+    $('#sheetForm').innerHTML = cformHTML(v);
+    $('#cardSheet').classList.add('open');
+  }
+  function closeSheets() {
+    all('.sheet').forEach(function (s) { s.classList.remove('open'); });
+    dayKeyOpen = null;
+  }
+
+  function exampleCard() {
+    return {
+      direction: '몸이 먼저, 나머지는 그다음. 이번 30일은 ‘아침 20분 걷기’ 하나에 걸어 보기로.',
+      a1: '평일 아침 7시, 집 앞 공원 20분 걷기',
+      a2: '잠들기 전 휴대폰 내려놓고 11시 30분에 눕기',
+      outcome: '30일 뒤, 아침이 예전보다 가볍고 계단이 덜 힘들어져 있는 것',
+      start: todayKey(),
+      no: null,
+      dateText: '',
+      source: 'example'
+    };
+  }
+
+  function wireLocked() {
+    var b = $('#goSetup');
+    if (b) {
+      b.addEventListener('click', function () {
+        setTab('today');
+      });
+    }
+  }
+
+  function renderAll() {
+    renderToday();
+    if (S.tab === 'planner') { renderPlanner(); }
+    if (S.tab === 'review') { renderReview(); }
+    $('#cardBtnLabel').textContent = S.card ? '내 카드' : '카드 입력';
+  }
+
+  function setTab(tab) {
+    S.tab = tab; save();
+    all('.view').forEach(function (v) { v.classList.remove('active'); });
+    var view = $('#view-' + tab);
+    if (view) { view.classList.add('active'); }
+    all('.tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === tab;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (tab === 'today') { renderToday(); }
+    if (tab === 'planner') { renderPlanner(); }
+    if (tab === 'review') { renderReview(); }
+    var sc = view ? view.querySelector('.scroll') : null;
+    if (sc) { sc.scrollTop = 0; }
+  }
+
+  /* ══════════════════════════════════════════
+     9. 시작
+     ══════════════════════════════════════════ */
+  function init() {
+    var had = restore();
+
+    all('.tab').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+    });
+
+    $('#cardBtn').addEventListener('click', openCardSheet);
+    $('#dayClose').addEventListener('click', closeSheets);
+    $('#cardCancel').addEventListener('click', closeSheets);
+    all('.sheet').forEach(function (s) {
+      s.addEventListener('click', function (e) { if (e.target === s) { closeSheets(); } });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeSheets(); } });
+
+    $('#cardSave').addEventListener('click', function () {
+      var o = readCform($('#sheetForm'));
+      if (!validCard(o)) { toast('이번 달 방향이나 핵심 액션을 한 줄 적어 주세요.'); return; }
+      var prev = S.card || {};
+      o.start = o.start || prev.start || todayKey();
+      o.no = prev.no == null ? null : prev.no;
+      o.dateText = prev.dateText || '';
+      o.source = prev.source || 'manual';
+      S.card = o;
+      save();
+      closeSheets();
+      renderAll();
+      toast('카드를 저장했어요.');
+    });
+
+    $('#cardReload').addEventListener('click', function () {
+      var src = readSourceCard();
+      if (!src) {
+        toast('이 브라우저에서 인터뷰 앱 카드를 찾지 못했어요.');
+        return;
+      }
+      $('#sheetForm').innerHTML = cformHTML(cardFromSource(src));
+      toast('인터뷰 카드 #' + src.no + '를 불러왔어요. 확인하고 저장해 주세요.');
+    });
+
+    $('#cardExample').addEventListener('click', function () {
+      $('#sheetForm').innerHTML = cformHTML(exampleCard());
+      toast('예시를 채웠어요. 고쳐서 저장해도 됩니다.');
+    });
+
+    $('#cardReset').addEventListener('click', function () {
+      if (!confirm('이 기기의 체크업·할 일·회고 기록을 모두 지울까요? 카드도 함께 지워집니다.')) { return; }
+      S = fresh();
+      save();
+      closeSheets();
+      renderAll();
+      toast('모든 기록을 지웠어요.');
+    });
+
+    $('#dayMemo').addEventListener('input', function () {
+      var k = dayKeyOpen;
+      if (!k) { return; }
+      var c = S.checkins[k] || { state: null, memo: '', at: Date.now() };
+      c.memo = String($('#dayMemo').value || '');
+      c.at = Date.now();
+      if (!c.state && !c.memo.trim()) { delete S.checkins[k]; }
+      else { S.checkins[k] = c; }
+      save();
+      $('#dayAuto').textContent = '저장됨 ✓';
+    });
+    $('#dayMemo').addEventListener('blur', function () {
+      $('#dayAuto').textContent = '바로 저장됩니다';
+      renderPlanner();
+      renderToday();
+      renderReview();
+    });
+    $('#dayClear').addEventListener('click', function () {
+      if (!dayKeyOpen) { return; }
+      delete S.checkins[dayKeyOpen];
+      save();
+      renderDaySheet();
+      renderToday();
+      renderPlanner();
+      renderReview();
+      toast('그날 기록을 지웠어요.');
+    });
+
+    // 인터뷰 앱 카드가 있으면 처음에 자동 연결
+    if (!S.card) {
+      var src = readSourceCard();
+      if (src) {
+        S.card = cardFromSource(src);
+        S.cardOpen = false;
+        save();
+      }
+    }
+
+    S.lastSeen = new Date().toISOString();
+    save();
+    setTab(had && S.tab ? S.tab : 'today');
+    renderAll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
