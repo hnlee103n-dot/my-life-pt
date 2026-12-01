@@ -1503,13 +1503,13 @@
           (c.worked ? '<div class="card-block"><h4>잘 된 것</h4><p>' + esc(c.worked) + '</p></div>' : '') +
           (c.stuck ? '<div class="card-block"><h4>멈춘 지점</h4><p>' + esc(c.stuck) + '</p></div>' : '') +
           (c.prevBuild ? '<div class="card-block"><h4>지난 BUILD</h4><p class="q">' + esc(c.prevBuild) + '</p></div>' : '')
-        : '<div class="card-block"><h4>BUILD <em>— 이번 30일 집중할 것</em></h4><p>' + esc(c.build || '아직 적지 않았어요') + '</p></div>' +
-          '<div class="card-block"><h4>BLOCKER <em>— 계속 미뤄진 가장 큰 이유</em></h4><p>' + esc(c.blocker || '아직 적지 않았어요') + '</p>' +
+        : '<div class="card-block"><h4>BUILD <em>— 이번 30일 집중할 것</em></h4><p class="editable" data-edit="build" data-default="' + esc(c.build || '') + '">' + esc(c.build || '아직 적지 않았어요') + '</p></div>' +
+          '<div class="card-block"><h4>BLOCKER <em>— 계속 미뤄진 가장 큰 이유</em></h4><p class="editable" data-edit="blocker" data-default="' + esc(c.blocker || '') + '">' + esc(c.blocker || '아직 적지 않았어요') + '</p>' +
             (c.cause ? '<div class="tagline"><span class="tag">원인 · ' + esc(c.cause) + '</span></div>' : '') + '</div>' +
-          '<div class="card-block"><h4>KEEP <em>— 이미 잘하고 있어서 유지할 것</em></h4><p>' + esc(c.keep || '아직 적지 않았어요') + '</p></div>'
+          '<div class="card-block"><h4>KEEP <em>— 이미 잘하고 있어서 유지할 것</em></h4><p class="editable" data-edit="keep" data-default="' + esc(c.keep || '') + '">' + esc(c.keep || '아직 적지 않았어요') + '</p></div>'
       ) +
       '<div class="card-block"><h4>NOT NOW <em>— 중요하지만 이번 달에는 안 할 것</em></h4>' +
-        '<p class="editable" data-edit="notNow" data-default="' + esc(c.notNow) + '">' + esc(c.notNow) + '</p>' +
+        '<p class="editable" data-edit="notNow" data-default="' + esc(c.notNow || '') + '">' + esc(c.notNow || '아직 적지 않았어요') + '</p>' +
         '<div class="tagline"><span class="tag">눌러서 바로 고칠 수 있어요</span></div></div>' +
       '<div class="card-foot">' +
         (c.mode === 'review'
@@ -1549,8 +1549,13 @@
       el.addEventListener('blur', function () {
         var t = el.textContent.trim();
         if (!t) {
-          el.textContent = el.dataset.default || '';
-          c[el.dataset.edit] = el.textContent;
+          if (el.dataset.default) {
+            el.textContent = el.dataset.default;
+            c[el.dataset.edit] = el.dataset.default;
+          } else {
+            el.textContent = '아직 적지 않았어요';
+            c[el.dataset.edit] = '';
+          }
           save();
         }
       });

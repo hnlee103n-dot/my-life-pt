@@ -174,7 +174,7 @@
     margin:7px 0 0;font-size:11.5px;line-height:1.65;color:var(--ink-soft);
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
   }
-  .act-inline .ia{color:var(--sage-deep);font-family:var(--serif);font-size:9px;margin-right:3px;}
+  .act-inline .ia{color:var(--sage-deep);font-family:var(--serif);font-size:9px;letter-spacing:.16em;margin-right:5px;}
   .act-inline .sep{color:var(--line);margin:0 6px;}
   .card-block{margin-top:11px;}
   .card-block h4{
@@ -985,8 +985,8 @@
     var inline = '';
     if (!open) {
       var parts = [];
-      if (c.build) { parts.push('<span class="ia">BUILD</span>' + esc(c.build)); }
-      if (c.keep) { parts.push('<span class="ia">KEEP</span>' + esc(c.keep)); }
+      if (c.build) { parts.push('<span class="ia">BUILD</span> ' + esc(c.build)); }
+      if (c.keep) { parts.push('<span class="ia">KEEP</span> ' + esc(c.keep)); }
       inline = '<p class="act-inline">' + (parts.join('<span class="sep">·</span>') || '<span style="color:var(--muted)">아직 BUILD·KEEP을 정하지 않았어요</span>') + '</p>';
     }
     var blocks = '';
