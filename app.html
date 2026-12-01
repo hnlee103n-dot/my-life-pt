@@ -237,8 +237,8 @@
     padding:15px 15px 14px;
   }
   .setup-cta{
-    position:sticky;bottom:-1px;z-index:4;
-    margin:11px -18px 0;padding:10px 18px 10px;
+    position:relative;z-index:4;flex:none;
+    margin:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));
     background:rgba(var(--rgb-paper-lit),.97);
     border-top:1px solid var(--line-soft);
     box-shadow:0 -16px 26px -24px rgba(var(--rgb-ink),.6);
@@ -651,7 +651,7 @@
   .cat-lab{display:inline-flex;align-items:baseline;gap:7px;}
   .cat-lab b{font-family:var(--serif);font-size:14px;font-weight:500;letter-spacing:-.01em;color:var(--ink);}
   .cat-lab span{font-size:7.5px;letter-spacing:.2em;color:var(--muted);font-weight:700;}
-  .goal-cap{font-size:8px;letter-spacing:.18em;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px;}
+  .goal-cap{font-size:8.5px;letter-spacing:.1em;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px;}
   .goal-inp{
     width:100%;border:0;border-bottom:1px solid var(--line);background:none;
     padding:6px 1px 8px;font-family:var(--serif);font-size:13.5px;
@@ -673,6 +673,7 @@
   .td-add button:hover{border-color:var(--sage);}
   .ex-line{display:flex;justify-content:center;margin:14px 0 0;}
   .setup-tools{display:flex;justify-content:center;margin:14px 0 0;}
+  .setup-cta{padding-bottom:calc(10px + env(safe-area-inset-bottom));}
 
   /* ── 2단계 진행 ─────────────────────────────── */
   .prog-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;}
@@ -748,6 +749,9 @@
     <!-- 1단계 · 목표 & 투두 세팅 -->
     <section class="view" id="view-setup" aria-label="목표·카테고리 세팅">
       <div class="scroll" id="setupScroll"></div>
+      <div class="setup-cta">
+        <button class="btn btn-primary" id="startBtn" type="button">이 목표로 30일 시작하기 →</button>
+      </div>
     </section>
 
     <!-- 2단계 · 오늘 체크 & 체크업 -->
@@ -901,6 +905,7 @@
       ver: 2,
       screen: '',        // 'setup' | 'today' | 'manage'
       tab: 'today',
+      started: false,    // '30일 시작하기'를 눌렀는지
       start: null,       // 'YYYY-MM-DD' · 30일 첫날
       cats: freshCats(), // { body:{on,goal,todos:[{id,text,done,created}]} ... }
       checks: {},        // 'YYYY-MM-DD' → { state, memo, at }
@@ -951,11 +956,12 @@
         });
       }
       if (!S.start && o.card && o.card.start) { S.start = o.card.start; }
+      if (o.started === undefined && o.card) { S.started = true; }
       if (!o.checks && o.checkins) { S.checks = o.checkins; }
       S.checks = (S.checks && typeof S.checks === 'object') ? S.checks : {};
       S.done = (S.done && typeof S.done === 'object') ? S.done : {};
       S.reviews = (S.reviews && typeof S.reviews === 'object') ? S.reviews : {};
-      delete S.todos; delete S.checkins; delete S.card; delete S.cardOpen2;
+      delete S.todos; delete S.checkins; delete S.card;
       return true;
     } catch (e) { return false; }
   }
@@ -1187,7 +1193,7 @@
 
     host.innerHTML = '' +
       '<div class="view-head"><h2>목표 · 카테고리 세팅</h2><span class="sub">STEP 1</span></div>' +
-      '<p class="setup-lead">이번 30일, 어디에 걸어 볼까요.<br>큰 카테고리를 여럿 골라도 좋아요.</p>' +
+      '<p class="setup-lead">이번 30일, 어디에 걸어 볼까요. 큰 카테고리를 여럿 골라도 좋아요.</p>' +
       (src ? lifeCardHTML(src) : '') +
       '<div class="sec">' +
         '<div class="sec-head"><span class="k">Categories</span><span class="n">복수 선택 가능</span></div>' +
@@ -1200,13 +1206,12 @@
         '<button class="mini-link" id="exampleBtn" type="button">예시로 채워보기</button>' +
         '<button class="mini-link" id="resetBtn" type="button" style="margin-left:14px">모든 기록 지우기</button>' +
       '</div>' +
-      '<p class="micro">입력한 내용은 이 기기에만 저장됩니다</p>' +
-      '<div class="setup-cta">' +
-        '<button class="btn btn-primary" id="startBtn" type="button">' +
-          (hasPlan() ? '목표 저장하고 이어가기 →' : '이 목표로 30일 시작하기 →') +
-        '</button>' +
-      '</div>';
+      '<p class="micro">입력한 내용은 이 기기에만 저장됩니다</p>';
 
+    var sb = $('#startBtn');
+    if (sb) {
+      sb.textContent = (S.started && hasPlan()) ? '목표 저장하고 이어가기 →' : '이 목표로 30일 시작하기 →';
+    }
     wireSetup();
   }
 
@@ -1310,27 +1315,6 @@
         save();
         rerenderSetup();
         toast(filled ? '예시로 BODY·MONEY를 채웠어요. 고쳐도 됩니다.' : '이미 채워져 있어요. 원하는 대로 고쳐 주세요.');
-      });
-    }
-    var sb = $('#startBtn');
-    if (sb) {
-      sb.addEventListener('click', function () {
-        syncGoals();
-        var on = activeCats();
-        if (!on.length) { toast('큰 카테고리를 하나 이상 골라 주세요.'); return; }
-        for (var i = 0; i < on.length; i++) {
-          if (!String(S.cats[on[i].k].goal || '').trim()) {
-            toast(on[i].ko + '의 30일 목표를 한 줄 적어 주세요.');
-            var el = all('[data-goal="' + on[i].k + '"]')[0];
-            if (el) { el.focus(); }
-            return;
-          }
-        }
-        var started = !!S.start;
-        if (!S.start) { S.start = todayKey(); }
-        save();
-        toast(started ? '목표를 저장했어요. 이어서 갑니다 🌿' : '30일을 시작합니다 🌿');
-        showScreen(S.tab || 'today');
       });
     }
     var rb = $('#resetBtn');
@@ -1627,7 +1611,7 @@
         '<div class="legend">' +
           '<span><i class="did"></i>했음</span><span><i class="part"></i>조금</span><span><i class="rest"></i>쉬어감</span><span><i class="none"></i>기록 없음</span>' +
         '</div>' +
-        '<div class="sum-row"><b>' + counts.any + '일<span style="font-size:10px;color:var(--muted);font-family:var(--sans)"> / ' + elapsedDays() + '일 기록</span></b>' +
+        '<div class="sum-row"><b>' + counts.any + '일<span style="font-size:10px;color:var(--muted);font-family:var(--sans)"> / 30일 기록</span></b>' +
           '<span>했음 ' + counts.did + ' · 조금 ' + counts.part + ' · 쉬어감 ' + counts.rest + '</span></div>' +
       '</div>' +
 
@@ -1874,7 +1858,7 @@
     var b = $('#headBtn'), label = $('#headBtnLabel');
     if (!b || !label) { return; }
     if (S.screen === 'setup') {
-      if (hasPlan()) {
+      if (S.started && hasPlan()) {
         b.style.display = 'inline-flex';
         label.textContent = '돌아가기';
         b.setAttribute('aria-label', '오늘 화면으로 돌아가기');
@@ -1932,6 +1916,26 @@
       b.addEventListener('click', function () { showScreen(b.getAttribute('data-tab')); });
     });
 
+    $('#startBtn').addEventListener('click', function () {
+      syncGoals();
+      var on = activeCats();
+      if (!on.length) { toast('큰 카테고리를 하나 이상 골라 주세요.'); return; }
+      for (var i = 0; i < on.length; i++) {
+        if (!String(S.cats[on[i].k].goal || '').trim()) {
+          toast(on[i].ko + '의 30일 목표를 한 줄 적어 주세요.');
+          var el = all('[data-goal="' + on[i].k + '"]')[0];
+          if (el) { el.focus(); }
+          return;
+        }
+      }
+      var wasStarted = !!S.started;
+      if (!S.start) { S.start = todayKey(); }
+      S.started = true;
+      save();
+      toast(wasStarted ? '목표를 저장했어요. 이어서 갑니다 🌿' : '30일을 시작합니다 🌿');
+      showScreen(S.tab || 'today');
+    });
+
     $('#headBtn').addEventListener('click', function () {
       if (S.screen === 'setup') { showScreen(S.tab || 'today'); }
       else { showScreen('setup'); }
@@ -1967,8 +1971,10 @@
       toast('그날 기록을 지웠어요.');
     });
 
-    var screen = (S.screen && hasPlan()) ? S.screen : (hasPlan() ? (S.tab || 'today') : 'setup');
-    if (!hasPlan()) { screen = 'setup'; }
+    var screen = 'setup';
+    if (S.started && hasPlan()) {
+      screen = (S.screen && S.screen !== 'setup') ? S.screen : (S.tab || 'today');
+    }
     showScreen(screen);
 
     if (fromInterview && hasPlan()) {
