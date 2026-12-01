@@ -879,7 +879,7 @@
 <meta property="og:site_name" content="MY LIFE PT">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://hnlee103n-dot.github.io/my-life-pt/app.html">
-<meta property="og:title" content="MY LIFE PT — 목표 세팅·30일 체크업·매니지먼트">
+<meta property="og:title" content="MY LIFE PT — 30일 실행계획·체크업·매니지먼트">
 <meta property="og:description" content="카테고리별 30일 목표와 투두를 먼저 세우고, 10초 체크업과 30일 달력·리뷰로 함께 관리합니다.">
 <meta property="og:image" content="https://hnlee103n-dot.github.io/my-life-pt/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -887,7 +887,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MY LIFE PT — 30일 체크업, 웜 린넨 배경에 테라코타 카드 한 장">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MY LIFE PT — 목표 세팅·30일 체크업·매니지먼트">
+<meta name="twitter:title" content="MY LIFE PT — 30일 실행계획·체크업·매니지먼트">
 <meta name="twitter:description" content="카테고리별 30일 목표와 투두를 먼저 세우고, 10초 체크업과 30일 달력·리뷰로 함께 관리합니다.">
 <meta name="twitter:image" content="https://hnlee103n-dot.github.io/my-life-pt/og-image.png">
 <meta name="twitter:image:alt" content="MY LIFE PT — 30일 체크업, 웜 린넨 배경에 테라코타 카드 한 장">
@@ -1871,7 +1871,7 @@
         '<span class="tx">' + esc(t.text) + '</span>' +
       '</div>';
     }).join('');
-    if (!rows) { rows = '<div class="cat-empty">투두가 아직 없어요. 목표 설정에서 추가할 수 있어요.</div>'; }
+    if (!rows) { rows = '<div class="cat-empty">투두가 아직 없어요. 실행계획에서 추가할 수 있어요.</div>'; }
     return '<div class="cat-block"><div class="panel" data-cat-panel="' + c.k + '">' +
       '<div class="cat-panel-head">' +
         '<span class="cat-lab"><b>' + c.ko + '</b><span>' + c.en + '</span></span>' +
@@ -2547,7 +2547,7 @@
     showScreen(screen);
 
     if (fromInterview && hasPlan()) {
-      toast('인터뷰 카드를 열었어요. 목표를 다시 확인해 보세요.');
+      toast('인터뷰 카드를 열었어요. 실행계획을 다시 확인해 보세요.');
     }
 
     S.lastSeen = new Date().toISOString();
