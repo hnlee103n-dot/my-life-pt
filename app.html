@@ -108,6 +108,8 @@
   .appbar{
     flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
     padding:calc(13px + env(safe-area-inset-top)) 20px 9px;
+    position:relative;z-index:6;
+    background:linear-gradient(180deg,rgba(var(--rgb-paper),1) 0%,rgba(var(--rgb-paper),.97) 62%,rgba(var(--rgb-paper),0) 100%);
   }
   .brand{display:flex;align-items:center;gap:8px;min-width:0;}
   .brand b{
@@ -132,7 +134,14 @@
   /* ── stage / views ─────────────────────────── */
   .stage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;}
   .view{display:none;flex-direction:column;flex:1;min-height:0;position:relative;}
-  .view.active{display:flex;}
+  .view.active{display:flex;animation:viewIn .42s cubic-bezier(.22,.61,.36,1);}
+  @keyframes viewIn{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:none;}}
+  @keyframes viewOut{from{opacity:1;transform:none;}to{opacity:0;transform:translateY(-5px);}}
+  @keyframes coverUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  .view.leaving{animation:viewOut .28s ease forwards;pointer-events:none;}
+  @media (prefers-reduced-motion:reduce){
+    .view.active,.view.leaving,.cv-title,.cv-sub,.cv-name{animation:none !important;}
+  }
   .scroll{
     flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
     padding:4px 18px calc(26px + env(safe-area-inset-bottom));
@@ -245,6 +254,74 @@
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
   .setup-cta .btn{min-height:44px;}
+
+  /* ── 표지 (Cover) ──────────────────────────── */
+  .cover-scroll{display:flex;flex-direction:column;padding:0;}
+  .cover-in{
+    position:relative;flex:1;display:flex;flex-direction:column;
+    padding:calc(30px + env(safe-area-inset-top)) 24px calc(19px + env(safe-area-inset-bottom));
+  }
+  .cv-frame{position:absolute;inset:11px;border:1px solid rgba(var(--rgb-line-inner),.5);border-radius:1px;pointer-events:none;}
+  .cv-top{display:flex;flex-direction:column;gap:7px;padding:2px 6px 0;}
+  .cv-kicker{font-size:8px;letter-spacing:.32em;color:var(--sage-deep);font-weight:700;}
+  .cv-series{font-family:var(--serif);font-size:9.5px;letter-spacing:.26em;color:var(--muted);}
+  .cv-rule{height:1px;margin:14px 6px 0;background:linear-gradient(90deg,rgba(var(--rgb-line),.9),rgba(var(--rgb-line),0));}
+  .cv-mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 6px 22px;}
+  .cv-orn{display:flex;align-items:center;gap:9px;margin-bottom:19px;}
+  .cv-orn span{display:block;width:34px;height:1px;background:var(--line);}
+  .cv-orn i{display:block;width:4px;height:4px;background:var(--gold);transform:rotate(45deg);opacity:.9;}
+  .cv-title{
+    font-family:var(--serif);font-size:30px;line-height:1.54;font-weight:500;
+    letter-spacing:-.035em;margin:0;color:var(--ink);
+    animation:coverUp .7s cubic-bezier(.22,.61,.36,1) both;
+  }
+  .cv-title em{font-style:normal;color:var(--sage-deep);}
+  .cv-sub{
+    margin:16px 0 0;font-size:11.5px;line-height:1.95;color:var(--ink-soft);
+    max-width:17em;animation:coverUp .7s cubic-bezier(.22,.61,.36,1) .08s both;
+  }
+  .cv-name{margin-top:31px;animation:coverUp .7s cubic-bezier(.22,.61,.36,1) .16s both;}
+  .cv-name label{display:block;font-size:8px;letter-spacing:.2em;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px;}
+  .cv-name label span{font-weight:400;letter-spacing:.06em;text-transform:none;margin-left:5px;color:var(--muted-2);}
+  .cv-name input{
+    width:100%;border:0;border-bottom:1px solid var(--line);background:none;
+    padding:8px 1px 9px;font-family:var(--serif);font-size:15.5px;letter-spacing:-.01em;color:var(--ink);
+  }
+  .cv-name input::placeholder{color:var(--muted-2);font-family:var(--sans);font-size:12.5px;letter-spacing:-.01em;}
+  .cv-name input:focus{outline:none;border-bottom-color:var(--sage);}
+  .cv-badge{
+    display:inline-flex;align-items:center;gap:5px;width:max-content;margin-top:15px;
+    border:1px solid rgba(var(--rgb-sage),.45);border-radius:2px;
+    background:rgba(var(--rgb-sage-pale),.55);color:var(--sage-deep);
+    font-size:8.5px;letter-spacing:.13em;font-weight:700;padding:4px 8px 3px;
+  }
+  .cv-badge svg{width:8px;height:8px;}
+  .cv-foot{flex:none;padding:0 6px;}
+  .cv-foot .btn{min-height:50px;font-size:13px;letter-spacing:.02em;}
+  .cv-micro{margin:11px 0 0;text-align:center;font-size:8px;letter-spacing:.16em;color:var(--muted-2);text-transform:uppercase;}
+
+  /* ── 카테고리 직접 추가 ────────────────────── */
+  .cat-add-btn{
+    width:100%;margin-top:7px;padding:12px 10px;cursor:pointer;
+    border:1px dashed var(--line);border-radius:3px;
+    background:rgba(var(--rgb-paper),.55);color:var(--sage-deep);
+    font-size:11.5px;font-weight:600;letter-spacing:-.01em;
+    transition:border-color .18s,background .18s;
+  }
+  .cat-add-btn:hover{border-color:var(--sage-soft);background:rgba(var(--rgb-sage-pale),.35);}
+  .cat-add-box{
+    margin-top:7px;padding:13px 12px 11px;
+    border:1px dashed var(--line);border-radius:3px;background:rgba(var(--rgb-paper),.72);
+  }
+  .cat-add-box .cap{display:block;font-size:8px;letter-spacing:.2em;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:7px;}
+  .cat-add-box .td-add{margin-top:0;}
+  .cat-add-box .hint{margin:9px 0 0;display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:9.5px;line-height:1.7;color:var(--muted);}
+  .cat-add-box .hint .mini-link{flex:none;font-size:9.5px;}
+  .cat-acts{display:flex;align-items:center;gap:10px;}
+  .cat-acts .mini-link.del{color:var(--muted-2);}
+  .cat-acts .mini-link.del:hover{color:var(--sage-deep);}
+  .cat-tile.mine .ct-line{color:var(--sage-deep);opacity:.85;}
+  .setup-lead b{font-weight:600;color:var(--ink-soft);}
 
   /* ── 체크업 ────────────────────────────────── */
   .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
@@ -746,6 +823,11 @@
 
   <main class="stage">
 
+    <!-- 0 · 표지 -->
+    <section class="view" id="view-cover" aria-label="표지">
+      <div class="scroll cover-scroll" id="coverScroll"></div>
+    </section>
+
     <!-- 1단계 · 목표 & 투두 세팅 -->
     <section class="view" id="view-setup" aria-label="목표·카테고리 세팅">
       <div class="scroll" id="setupScroll"></div>
@@ -812,6 +894,7 @@
      ══════════════════════════════════════════ */
   var KEY = 'mylifept_manager_v1';
   var SRC_KEY = 'mylifept_webapp_v1';
+  var addCatOpen = false;   // '카테고리 직접 추가' 입력창 열림
 
   var CATS = [
     { k: 'body',  en: 'BODY',  ko: '몸',        line: '먹고 움직이고 자는 일',  ph: '예: 평일 아침 20분 걷기' },
@@ -900,12 +983,36 @@
     CATS.forEach(function (c) { o[c.k] = { on: false, goal: '', todos: [] }; });
     return o;
   }
+  /* 기본 4개 + 직접 추가한 카테고리 */
+  function catList() { return CATS.concat(S.custom || []); }
+  function catBy(k) {
+    var list = catList();
+    for (var i = 0; i < list.length; i++) { if (list[i].k === k) { return list[i]; } }
+    return null;
+  }
+  function isMine(k) { return !CATBY[k]; }
+  function addCustomCat(name) {
+    var ko = String(name || '').replace(/\s+/g, ' ').trim();
+    if (!ko) { return null; }
+    var k = 'c' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100).toString(36);
+    S.custom = S.custom || [];
+    S.custom.push({ k: k, ko: ko, en: 'MY', line: '직접 추가한 카테고리', ph: '예: 하루 20분' });
+    S.cats[k] = { on: true, goal: '', todos: [] };
+    return k;
+  }
+  function removeCustomCat(k) {
+    S.custom = (S.custom || []).filter(function (c) { return c.k !== k; });
+    delete S.cats[k];
+  }
   function fresh() {
     return {
       ver: 2,
-      screen: '',        // 'setup' | 'today' | 'manage'
+      screen: '',        // 'cover' | 'setup' | 'today' | 'manage'
       tab: 'today',
       started: false,    // '30일 시작하기'를 눌렀는지
+      coverDone: false,  // 표지를 한 번 넘겼는지
+      coverName: '',     // 표지에 적은 '이번 30일의 이름'
+      custom: [],        // 직접 추가한 카테고리 [{k,ko,en,line,ph}]
       start: null,       // 'YYYY-MM-DD' · 30일 첫날
       cats: freshCats(), // { body:{on,goal,todos:[{id,text,done,created}]} ... }
       checks: {},        // 'YYYY-MM-DD' → { state, memo, at }
@@ -930,13 +1037,32 @@
       if (!o || typeof o !== 'object') { return false; }
       S = Object.assign(fresh(), o);
 
+      /* 직접 추가한 카테고리 */
+      var rawCustom = Array.isArray(o.custom) ? o.custom : [];
+      var seenK = {};
+      S.custom = [];
+      rawCustom.forEach(function (c) {
+        if (!c || !c.k || !c.ko) { return; }
+        var k = String(c.k);
+        if (CATBY[k] || seenK[k]) { return; }
+        seenK[k] = true;
+        S.custom.push({
+          k: k,
+          ko: String(c.ko),
+          en: 'MY',
+          line: '직접 추가한 카테고리',
+          ph: String(c.ph || '예: 하루 20분')
+        });
+      });
+
       var srcCats = o.cats || {};
       S.cats = {};
-      CATS.forEach(function (c) {
+      catList().forEach(function (c) {
+        var has = Object.prototype.hasOwnProperty.call(srcCats, c.k);
         var v = srcCats[c.k] || {};
         var list = Array.isArray(v.todos) ? v.todos : [];
         S.cats[c.k] = {
-          on: !!v.on,
+          on: has ? !!v.on : isMine(c.k),
           goal: String(v.goal || ''),
           todos: list.filter(function (t) { return t && t.text; }).map(function (t) {
             return { id: String(t.id || newId()), text: String(t.text), done: !!t.done, created: t.created || '' };
@@ -945,7 +1071,7 @@
       });
 
       /* 이전 버전(v1: 카드 + scope 투두) 기록 옮기기 */
-      var anyTodo = CATS.some(function (c) { return S.cats[c.k].todos.length; });
+      var anyTodo = catList().some(function (c) { return S.cats[c.k].todos.length; });
       if (!anyTodo && Array.isArray(o.todos) && o.todos.length) {
         S.cats.life.on = true;
         S.cats.life.goal = (o.card && (o.card.build || o.card.direction)) || '이번 30일, 작은 습관 하나';
@@ -969,7 +1095,7 @@
   /* ══════════════════════════════════════════
      2. 30일 계산
      ══════════════════════════════════════════ */
-  function activeCats() { return CATS.filter(function (c) { return S.cats[c.k].on; }); }
+  function activeCats() { return catList().filter(function (c) { return S.cats[c.k] && S.cats[c.k].on; }); }
   function hasPlan() { return !!(S.start && activeCats().length); }
   function startDate() { return S.start ? parseKey(S.start) : today(); }
   function endDate() { return addDays(startDate(), 29); }
@@ -1147,13 +1273,80 @@
   }
 
   /* ══════════════════════════════════════════
+     3.5 표지 (Cover)
+     ══════════════════════════════════════════ */
+  function renderCover() {
+    var host = $('#coverScroll');
+    var src = readSourceCard();
+    var badge = '';
+    if (src) {
+      var no = src.no != null ? '#' + String(src.no).padStart(3, '0') : '';
+      badge = '<span class="cv-badge">' + ICO_CHECK + 'LIFE CHECK ' + (no ? no + ' ' : '') + '연결됨</span>';
+    }
+    var planned = !!(S.started && hasPlan());
+    var d = today();
+
+    host.innerHTML = '' +
+      '<div class="cover-in">' +
+        '<div class="cv-frame" aria-hidden="true"></div>' +
+        '<div class="cv-top">' +
+          '<span class="cv-kicker">WELL-AGING LIFE CHECK</span>' +
+          '<span class="cv-series">MY LIFE PT — 30 DAY</span>' +
+        '</div>' +
+        '<div class="cv-rule"></div>' +
+        '<div class="cv-mid">' +
+          '<div class="cv-orn" aria-hidden="true"><span></span><i></i></div>' +
+          '<h1 class="cv-title">나의 30일을<br><em>기록하는 시간</em></h1>' +
+          '<p class="cv-sub">QR로 정리한 방향을 매일 한 걸음씩 이어갑니다.</p>' +
+          '<div class="cv-name">' +
+            '<label for="coverName">이번 30일의 이름 <span>내 이름 · 선택</span></label>' +
+            '<input id="coverName" type="text" value="' + esc(S.coverName || '') + '" placeholder="예: 이한나의 12월" enterkeyhint="done" autocomplete="off" maxlength="24">' +
+          '</div>' +
+          badge +
+        '</div>' +
+        '<div class="cv-foot">' +
+          '<button class="btn btn-primary" id="coverNext" type="button">' +
+            (planned ? '페이지 넘기기' : '30일 기록 시작하기') + ' <span aria-hidden="true" style="font-family:var(--sans)">→</span>' +
+          '</button>' +
+          '<p class="cv-micro">' + d.getFullYear() + '.' + pad(d.getMonth() + 1) + ' · 30일의 기록</p>' +
+        '</div>' +
+      '</div>';
+
+    var inp = $('#coverName');
+    if (inp) {
+      inp.addEventListener('input', function () {
+        S.coverName = String(inp.value || '').replace(/\s+/g, ' ').trim();
+        saveSoon();
+      });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); inp.blur(); coverNext(); }
+      });
+    }
+    var nb = $('#coverNext');
+    if (nb) { nb.addEventListener('click', coverNext); }
+  }
+
+  function coverNext() {
+    S.coverDone = true;
+    save();
+    var v = $('#view-cover');
+    if (!v || v.classList.contains('leaving')) { showScreen('setup'); return; }
+    v.classList.add('leaving');
+    setTimeout(function () {
+      v.classList.remove('leaving');
+      showScreen('setup');
+    }, 260);
+  }
+
+  /* ══════════════════════════════════════════
      4. 1단계 · 세팅 화면
      ══════════════════════════════════════════ */
   function tileHTML(c) {
-    var on = S.cats[c.k].on;
-    return '<button class="cat-tile' + (on ? ' on' : '') + '" type="button" data-cat-tile="' + c.k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+    var st = S.cats[c.k] || { on: false };
+    var on = !!st.on;
+    return '<button class="cat-tile' + (on ? ' on' : '') + (isMine(c.k) ? ' mine' : '') + '" type="button" data-cat-tile="' + c.k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
       '<span class="ct-dot">' + ICO_CHECK + '</span>' +
-      '<span class="ct-en">' + c.en + '</span><b>' + c.ko + '</b><span class="ct-line">' + c.line + '</span>' +
+      '<span class="ct-en">' + esc(c.en) + '</span><b>' + esc(c.ko) + '</b><span class="ct-line">' + esc(c.line) + '</span>' +
     '</button>';
   }
 
@@ -1170,8 +1363,11 @@
     return '<div class="sec cat-block" data-panel="' + c.k + '">' +
       '<div class="panel">' +
         '<div class="cat-panel-head">' +
-          '<span class="cat-lab"><b>' + c.ko + '</b><span>' + c.en + '</span></span>' +
-          '<button class="mini-link" type="button" data-cat-off="' + c.k + '">끄기</button>' +
+          '<span class="cat-lab"><b>' + esc(c.ko) + '</b><span>' + esc(c.en) + '</span></span>' +
+          '<span class="cat-acts">' +
+            '<button class="mini-link" type="button" data-cat-off="' + c.k + '">끄기</button>' +
+            (isMine(c.k) ? '<button class="mini-link del" type="button" data-cat-del="' + c.k + '">삭제</button>' : '') +
+          '</span>' +
         '</div>' +
         '<div class="goal-cap">30일 목표 · 한 줄</div>' +
         '<input class="goal-inp" type="text" data-goal="' + c.k + '" value="' + esc(s.goal) + '" placeholder="' + esc(c.ph) + '" enterkeyhint="done" aria-label="' + c.ko + ' 30일 목표">' +
@@ -1188,22 +1384,37 @@
     var host = $('#setupScroll');
     var src = readSourceCard();
     var on = activeCats();
+    var list = catList();
     var empty = on.length ? '' :
-      '<div class="sec"><div class="empty-cats">위에서 큰 카테고리를 하나 이상 골라 주세요.<br>몸·돈·일·관계를 같이 세워도 됩니다.</div></div>';
+      '<div class="sec"><div class="empty-cats">위에서 큰 카테고리를 하나 이상 골라 주세요.<br>몸·돈·일·관계를 같이 세워도 되고, 직접 추가한 카테고리도 함께 쓸 수 있어요.</div></div>';
+
+    var addBlock = addCatOpen ?
+      '<div class="cat-add-box">' +
+        '<span class="cap">새 카테고리</span>' +
+        '<form class="td-add" id="catAddForm" autocomplete="off">' +
+          '<input type="text" id="catName" placeholder="예: 공부 · 영어, 마음 · 명상, 취미" aria-label="새 카테고리 이름" enterkeyhint="done" maxlength="24">' +
+          '<button type="submit">추가</button>' +
+        '</form>' +
+        '<p class="hint"><span>기본 4개처럼 목표와 투두를 세울 수 있어요.</span><button class="mini-link" id="catAddCancel" type="button">취소</button></p>' +
+      '</div>' :
+      '<button class="cat-add-btn" id="catAddBtn" type="button">+ 카테고리 직접 추가</button>';
 
     host.innerHTML = '' +
       '<div class="view-head"><h2>목표 · 카테고리 세팅</h2><span class="sub">STEP 1</span></div>' +
-      '<p class="setup-lead">이번 30일, 어디에 걸어 볼까요. 큰 카테고리를 여럿 골라도 좋아요.</p>' +
+      '<p class="setup-lead">' + (String(S.coverName || '').trim() ? '<b>' + esc(S.coverName) + '</b> · ' : '') +
+        '이번 30일, 어디에 걸어 볼까요. 큰 카테고리를 여럿 골라도 좋아요.</p>' +
       (src ? lifeCardHTML(src) : '') +
       '<div class="sec">' +
         '<div class="sec-head"><span class="k">Categories</span><span class="n">복수 선택 가능</span></div>' +
         '<h3 class="sec-title">큰 카테고리 고르기</h3>' +
-        '<div class="cat-grid">' + CATS.map(tileHTML).join('') + '</div>' +
+        '<div class="cat-grid">' + list.map(tileHTML).join('') + '</div>' +
+        addBlock +
       '</div>' +
       empty +
       on.map(setupPanelHTML).join('') +
       '<div class="setup-tools">' +
         '<button class="mini-link" id="exampleBtn" type="button">예시로 채워보기</button>' +
+        '<button class="mini-link" id="coverBtn" type="button" style="margin-left:14px">표지 보기</button>' +
         '<button class="mini-link" id="resetBtn" type="button" style="margin-left:14px">모든 기록 지우기</button>' +
       '</div>' +
       '<p class="micro">입력한 내용은 이 기기에만 저장됩니다</p>';
@@ -1234,9 +1445,61 @@
       b.addEventListener('click', function () {
         syncGoals();
         var k = b.getAttribute('data-cat-tile');
+        if (!S.cats[k]) { return; }
         S.cats[k].on = !S.cats[k].on;
         save();
         rerenderSetup();
+      });
+    });
+    var addB = $('#catAddBtn');
+    if (addB) {
+      addB.addEventListener('click', function () {
+        syncGoals();
+        addCatOpen = true;
+        rerenderSetup();
+        var inp = $('#catName');
+        if (inp) { inp.focus(); }
+      });
+    }
+    var addCancel = $('#catAddCancel');
+    if (addCancel) {
+      addCancel.addEventListener('click', function () {
+        addCatOpen = false;
+        rerenderSetup();
+      });
+    }
+    var addForm = $('#catAddForm');
+    if (addForm) {
+      addForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = $('#catName');
+        var name = String(inp && inp.value || '').replace(/\s+/g, ' ').trim();
+        if (!name) { toast('카테고리 이름을 적어 주세요.'); if (inp) { inp.focus(); } return; }
+        var dup = catList().some(function (c) { return c.ko === name; });
+        if (dup) { toast('같은 이름의 카테고리가 이미 있어요.'); if (inp) { inp.focus(); } return; }
+        syncGoals();
+        var nk = addCustomCat(name);
+        addCatOpen = false;
+        save();
+        rerenderSetup();
+        toast('‘' + name + '’ 카테고리를 추가했어요.');
+        var panel = all('[data-panel="' + nk + '"]')[0];
+        if (panel) { panel.scrollIntoView({ block: 'center' }); }
+        var g = all('[data-goal="' + nk + '"]')[0];
+        if (g) { setTimeout(function () { try { g.focus({ preventScroll: true }); } catch (er) {} }, 160); }
+      });
+    }
+    all('[data-cat-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-cat-del');
+        var c = catBy(k);
+        if (!c) { return; }
+        syncGoals();
+        if (!confirm('‘' + c.ko + '’ 카테고리를 지울까요?\n이 안의 30일 목표와 투두도 함께 사라져요.')) { return; }
+        removeCustomCat(k);
+        save();
+        rerenderSetup();
+        toast('카테고리를 지웠어요.');
       });
     });
     all('[data-cat-off]').forEach(function (b) {
@@ -1287,6 +1550,10 @@
         save();
         rerenderSetup();
       });
+    }
+    var cb = $('#coverBtn');
+    if (cb) {
+      cb.addEventListener('click', function () { syncGoals(); save(); showScreen('cover'); });
     }
     var ex = $('#exampleBtn');
     if (ex) {
@@ -1734,6 +2001,7 @@
     var n = dayNum(todayKey());
     L.push('MY LIFE PT — 30일 목표 · 체크업 기록');
     L.push('기간: ' + md(keyOf(startDate())) + ' – ' + md(keyOf(endDate())) + ' (' + dLabel(todayKey()) + (n >= 1 && n <= 30 ? ' · ' + n + '일째' : '') + ')');
+    if (String(S.coverName || '').trim()) { L.push('이번 30일의 이름: ' + S.coverName); }
 
     var src = readSourceCard();
     if (src && (src.headline || src.build || src.keep)) {
@@ -1873,17 +2141,19 @@
   }
 
   function showScreen(name) {
-    if (name !== 'setup' && !hasPlan()) { name = 'setup'; }
-    if (name !== 'setup' && name !== 'today' && name !== 'manage') { name = 'today'; }
+    if (name !== 'cover' && name !== 'setup' && !hasPlan()) { name = 'setup'; }
+    if (name !== 'cover' && name !== 'setup' && name !== 'today' && name !== 'manage') { name = 'today'; }
     S.screen = name;
-    if (name !== 'setup') { S.tab = name; }
+    if (name === 'today' || name === 'manage') { S.tab = name; }
     save();
 
-    all('.view').forEach(function (v) { v.classList.remove('active'); });
+    all('.view').forEach(function (v) { v.classList.remove('active'); v.classList.remove('leaving'); });
     var v = $('#view-' + name);
     if (v) { v.classList.add('active'); }
+    var ab = $('.appbar');
+    if (ab) { ab.style.display = (name === 'cover') ? 'none' : 'flex'; }
     var tb = $('#tabbar');
-    if (tb) { tb.style.display = (name === 'setup') ? 'none' : 'grid'; }
+    if (tb) { tb.style.display = (name === 'setup' || name === 'cover') ? 'none' : 'grid'; }
     all('.tab').forEach(function (b) {
       var on = b.getAttribute('data-tab') === name;
       b.classList.toggle('on', on);
@@ -1891,7 +2161,8 @@
     });
     updateHeader();
 
-    if (name === 'setup') { renderSetup(); }
+    if (name === 'cover') { renderCover(); }
+    else if (name === 'setup') { renderSetup(); }
     else if (name === 'today') { renderToday(); }
     else { renderManage(); }
 
@@ -1971,9 +2242,11 @@
       toast('그날 기록을 지웠어요.');
     });
 
-    var screen = 'setup';
+    var screen = 'cover';
     if (S.started && hasPlan()) {
-      screen = (S.screen && S.screen !== 'setup') ? S.screen : (S.tab || 'today');
+      screen = (S.screen === 'today' || S.screen === 'manage') ? S.screen : (S.tab || 'today');
+    } else if (S.coverDone) {
+      screen = (S.screen === 'today' || S.screen === 'manage') ? S.screen : 'setup';
     }
     showScreen(screen);
 
