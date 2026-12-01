@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7F4EA">
+<meta name="theme-color" content="#F6EFE7">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex">
 <title>MY LIFE AI와 함께 시작하기 — MY LIFE PT · START</title>
@@ -12,17 +12,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ivory:#F7F4EA;
-    --paper:#FCFAF4;
-    --ink:#242D27;
-    --ink-soft:#5A625B;
-    --muted:#8C9088;
-    --sage:#7C9377;
-    --sage-deep:#5F7559;
-    --sage-pale:#E9EFE2;
-    --line:#DBD4C3;
-    --line-soft:#E7E1D3;
-    --gold:#B99C72;
+    --ivory:#F6EFE7;
+    --paper:#FCF9F5;
+    --paper-2:#FAF5EF;
+    --ink:#2E2520;
+    --ink-soft:#645C56;
+    --muted:#968E87;
+    --muted-2:#A69E97;
+    --sage:#B87B5E;
+    --sage-deep:#93593E;
+    --sage-deeper:#7F4D36;
+    --sage-pale:#F1E5DD;
+    --line:#E2D7CA;
+    --line-soft:#EDE5DC;
+    --gold:#C2A17C;
+    --gold-ink:#A27543;
+    --char:#3A2C23;
+    --char-deep:#352820;
+    --rgb-paper:252,249,245;
+    --rgb-sage:184,123,94;
     --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","NanumMyeongjo","AppleMyungjo",Batang,serif;
     --sans:"Noto Sans KR","Noto Sans CJK KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
   }
@@ -34,7 +42,7 @@
     color:var(--ink);
     font-family:var(--sans);
     background:
-      radial-gradient(130% 70% at 50% -10%, #FCF9F1 0%, #F7F4EA 46%, #F2EEE2 100%);
+      radial-gradient(130% 70% at 50% -10%, #FAF5EF 0%, #F6EFE7 46%, #F2EBE3 100%);
     -webkit-font-smoothing:antialiased;
     letter-spacing:-0.01em;
     word-break:keep-all;
@@ -62,7 +70,7 @@
     margin:22px auto 0;width:max-content;
     border:1px solid var(--sage);color:var(--sage-deep);
     font-size:10.5px;letter-spacing:.2em;font-weight:500;
-    padding:6px 14px 5px;border-radius:2px;background:rgba(233,239,226,.5);
+    padding:6px 14px 5px;border-radius:2px;background:rgba(241,229,221,.55);
     text-transform:uppercase;
   }
 
@@ -115,30 +123,30 @@
   .btn:focus-visible{outline:2px solid var(--sage-deep);outline-offset:3px;}
 
   .btn-primary{
-    background:linear-gradient(180deg,#2E3A32 0%,#232C26 100%);
-    color:#F8F5EC;
-    box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 8px 18px -10px rgba(36,45,39,.55);
+    background:linear-gradient(180deg,var(--char) 0%,var(--char-deep) 100%);
+    color:#F9F4EF;
+    box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 8px 18px -10px rgba(46,37,32,.5);
   }
-  .btn-primary:hover{background:linear-gradient(180deg,#344239 0%,#28322B 100%);}
+  .btn-primary:hover{background:linear-gradient(180deg,#443329 0%,#3A2C23 100%);}
   .btn-primary.is-copied{
-    background:linear-gradient(180deg,#5F7559 0%,#4F6449 100%);
-    box-shadow:0 1px 0 rgba(255,255,255,.14) inset, 0 8px 18px -10px rgba(79,100,73,.5);
+    background:linear-gradient(180deg,var(--sage-deep) 0%,var(--sage-deeper) 100%);
+    box-shadow:0 1px 0 rgba(255,255,255,.14) inset, 0 8px 18px -10px rgba(147,89,62,.45);
   }
 
   .btn-ghost{
-    background:rgba(252,250,244,.9);
+    background:rgba(var(--rgb-paper),.9);
     border-color:var(--sage);
     color:var(--sage-deep);
-    box-shadow:0 6px 16px -14px rgba(36,45,39,.5);
+    box-shadow:0 6px 16px -14px rgba(46,37,32,.45);
   }
-  .btn-ghost:hover{background:#F2F6EC;}
+  .btn-ghost:hover{background:#F9F3ED;}
   .btn-ghost .arrow{transition:transform .25s ease;}
   .btn-ghost:hover .arrow{transform:translate(2px,-2px);}
   .btn-ghost.pulse{animation:pulse 1.6s ease-out 2;border-color:var(--sage-deep);}
   @keyframes pulse{
-    0%{box-shadow:0 0 0 0 rgba(124,147,119,.28);}
-    70%{box-shadow:0 0 0 7px rgba(124,147,119,0);}
-    100%{box-shadow:0 0 0 0 rgba(124,147,119,0);}
+    0%{box-shadow:0 0 0 0 rgba(184,123,94,.26);}
+    70%{box-shadow:0 0 0 7px rgba(184,123,94,0);}
+    100%{box-shadow:0 0 0 0 rgba(184,123,94,0);}
   }
 
   .ico{width:17px;height:17px;flex:none;display:block;}
@@ -153,12 +161,12 @@
     transition:opacity .3s ease, transform .3s ease;
   }
   .status.show{opacity:1;transform:none;}
-  .status.warn{color:#96703A;}
+  .status.warn{color:var(--gold-ink);}
 
   /* ── tips ─────────────────────────────────── */
   .tips{
     margin:6px 0 0;
-    background:linear-gradient(180deg,rgba(233,239,226,.85),rgba(233,239,226,.55));
+    background:linear-gradient(180deg,rgba(241,229,221,.85),rgba(241,229,221,.5));
     border-left:2px solid var(--sage);
     border-radius:2px;
     padding:20px 20px 18px;
@@ -173,11 +181,11 @@
     flex:none;width:16px;height:16px;border-radius:50%;
     border:1px solid var(--sage);color:var(--sage-deep);
     font-size:9px;line-height:15px;text-align:center;margin-top:2px;
-    font-weight:700;background:rgba(252,250,244,.7);
+    font-weight:700;background:rgba(var(--rgb-paper),.75);
   }
-  .tips p{margin:0;font-size:12.5px;line-height:1.82;color:#424B44;letter-spacing:-0.015em;}
+  .tips p{margin:0;font-size:12.5px;line-height:1.82;color:#5A5148;letter-spacing:-0.015em;}
   .tips em{font-style:normal;font-weight:600;color:var(--ink);
-    background:linear-gradient(180deg,transparent 62%,rgba(185,156,114,.28) 62%);
+    background:linear-gradient(180deg,transparent 62%,rgba(194,161,124,.32) 62%);
   }
   .tips em.nw{white-space:nowrap;}
 
@@ -188,7 +196,7 @@
   }
   .privacy svg{width:12px;height:12px;vertical-align:-1.5px;margin-right:5px;opacity:.8;}
   .micro{
-    margin:18px 0 0;font-size:9px;letter-spacing:.22em;color:#A7A99F;
+    margin:18px 0 0;font-size:9px;letter-spacing:.22em;color:var(--muted-2);
     text-transform:uppercase;
   }
 
@@ -197,26 +205,26 @@
     position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));
     transform:translate(-50%,-140%);
     width:calc(100% - 32px);max-width:448px;
-    background:#2E3A32;color:#F6F3E8;
+    background:var(--char);color:#F9F4EF;
     font-size:12.5px;line-height:1.6;letter-spacing:-0.01em;
     padding:13px 16px;border-radius:3px;
-    box-shadow:0 14px 34px -14px rgba(24,32,26,.6);
+    box-shadow:0 14px 34px -14px rgba(37,30,26,.55);
     display:flex;gap:10px;align-items:flex-start;
     z-index:60;opacity:0;
     transition:transform .42s cubic-bezier(.2,.9,.3,1), opacity .3s ease;
     pointer-events:none;
   }
   .toast.show{transform:translate(-50%,0);opacity:1;}
-  .toast svg{width:15px;height:15px;flex:none;margin-top:2px;color:#BFD3B6;}
+  .toast svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--sage-soft);}
 
   /* ── sticky bar ───────────────────────────── */
   .bar{
     position:fixed;left:0;right:0;bottom:0;z-index:55;
     transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.9,.3,1);
-    background:rgba(252,250,244,.96);
+    background:rgba(250,245,239,.96);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border-top:1px solid var(--line-soft);
-    box-shadow:0 -12px 30px -22px rgba(36,45,39,.6);
+    box-shadow:0 -12px 30px -22px rgba(46,37,32,.5);
     padding:12px 20px calc(12px + env(safe-area-inset-bottom));
   }
   .bar.show{transform:none;}
@@ -225,7 +233,7 @@
   .bar-text b{display:block;font-size:12px;color:var(--sage-deep);font-weight:700;}
   .bar-btn{
     flex:none;min-height:44px;padding:0 16px;border-radius:2px;
-    background:#2E3A32;color:#F8F5EC;text-decoration:none;
+    background:var(--char);color:#F9F4EF;text-decoration:none;
     font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;
     white-space:nowrap;
   }
@@ -233,7 +241,7 @@
   /* ── fallback sheet ───────────────────────── */
   .sheet{
     position:fixed;inset:0;z-index:80;display:none;
-    background:rgba(30,36,31,.42);
+    background:rgba(37,30,26,.42);
     padding:16px;
   }
   .sheet.open{display:flex;align-items:flex-end;justify-content:center;}
@@ -241,13 +249,13 @@
     width:100%;max-width:480px;background:var(--paper);
     border-radius:4px 4px 2px 2px;padding:20px 20px calc(20px + env(safe-area-inset-bottom));
     max-height:82vh;display:flex;flex-direction:column;
-    box-shadow:0 -20px 50px -20px rgba(20,26,21,.5);
+    box-shadow:0 -20px 50px -20px rgba(37,30,26,.45);
   }
   .sheet-box h3{margin:0 0 6px;font-size:13.5px;font-weight:700;}
   .sheet-box p{margin:0 0 12px;font-size:11.5px;line-height:1.75;color:var(--ink-soft);}
   .sheet textarea{
     flex:1;min-height:180px;width:100%;resize:none;
-    border:1px solid var(--line);border-radius:2px;background:#FBF9F2;
+    border:1px solid var(--line);border-radius:2px;background:var(--paper);
     color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;
     padding:12px;margin-bottom:12px;
   }
@@ -261,9 +269,9 @@
   @media (min-width:560px){
     body{padding:32px 0;}
     .page{
-      background:linear-gradient(180deg,#FCFAF4 0%,#FAF7EF 100%);
+      background:linear-gradient(180deg,#FCF9F5 0%,#FAF5EF 100%);
       border:1px solid var(--line-soft);border-radius:3px;
-      box-shadow:0 40px 80px -60px rgba(36,45,39,.55), 0 2px 0 rgba(255,255,255,.6) inset;
+      box-shadow:0 40px 80px -60px rgba(46,37,32,.5), 0 2px 0 rgba(255,255,255,.6) inset;
       padding-left:40px;padding-right:40px;
     }
   }
@@ -282,12 +290,12 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MY LIFE PT — START, 아이보리 배경에 세이지 카드 한 장">
+<meta property="og:image:alt" content="MY LIFE PT — START, 웜 린넨 배경에 테라코타 카드 한 장">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MY LIFE PT — START">
 <meta name="twitter:description" content="한 번에 한 질문씩, 편하게 답하다 보면 내 우선순위가 카드 한 장으로 남습니다.">
 <meta name="twitter:image" content="https://hnlee103n-dot.github.io/my-life-pt/og-image.png">
-<meta name="twitter:image:alt" content="MY LIFE PT — START, 아이보리 배경에 세이지 카드 한 장">
+<meta name="twitter:image:alt" content="MY LIFE PT — START, 웜 린넨 배경에 테라코타 카드 한 장">
 </head>
 <body>
 
@@ -307,7 +315,7 @@
       <span class="step-num">01</span>
       <h2>AI 프롬프트 복사하기</h2>
     </div>
-    <p class="step-desc">버튼 한 번이면 프롬프트 전체(<b id="charCount">약 7,556</b>자)가 복사됩니다.</p>
+    <p class="step-desc">버튼 한 번이면 프롬프트 전체(<b id="charCount">약 7,576</b>자)가 복사됩니다.</p>
     <button class="btn btn-primary" id="copyBtn" type="button" aria-describedby="copyStatus">
       <svg class="ico ico-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.6"/><path d="M15 5.6A1.6 1.6 0 0 0 13.4 4H5.6A1.6 1.6 0 0 0 4 5.6v7.8A1.6 1.6 0 0 0 5.6 15"/></svg>
       <svg class="ico ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.6L19.5 6.8"/></svg>
@@ -333,7 +341,7 @@
     <ol>
       <li><span class="n">1</span><p>새 대화창에 <em>붙여넣고 전송</em>하면, AI가 질문을 <em class="nw">한 번에 하나씩</em> 물어봐요. 답만 하면 다음 질문으로 넘어갑니다.</p></li>
       <li><span class="n">2</span><p>처음부터 시작할지, 30일 후 리뷰할지 고르면 AI가 순서대로 이끌어요. <em>종이 플래너 없이도</em> 바로 대화로 시작할 수 있습니다.</p></li>
-      <li><span class="n">3</span><p>마지막엔 오늘 이야기를 한 장으로 정리해 줘요. <em>“지금 어디까지 했죠?”</em>라고 물으면 세 줄로 알려줍니다.</p></li>
+      <li><span class="n">3</span><p>마지막엔 오늘 이야기를 <em class="nw">BUILD · BLOCKER · KEEP · NOT NOW</em> 네 줄 카드로 정리해 줘요. <em>“지금 어디까지 했죠?”</em>라고 물으면 세 줄로 알려줍니다.</p></li>
     </ol>
   </aside>
 
@@ -405,10 +413,10 @@
 3) THINKING PARTNER — 결정은 사용자에게
 "당신의 1순위는 ○○입니다"라고 단정하지 않습니다. 후보 두 개를 세워 비교 질문 하나로 사용자가 고르게 합니다.
 예: "BODY와 MONEY가 후보로 보입니다. BODY를 6개월 미루는 것과 MONEY를 6개월 미루는 것, 어느 쪽 손실이 더 크게 느껴지세요?"
-답을 받은 뒤에야 BUILD / SECOND / KEEP / NOT NOW / DROP 구성을 제안하고 "이 구성이 본인의 감각과 맞나요?"로 확인합니다.
+답을 받은 뒤에야 BUILD / BLOCKER / KEEP / NOT NOW 네 칸을 제안하고 "이 구성이 본인의 감각과 맞나요?"로 확인합니다.
 
 4) MEMORY & REVIEW — 기억하고 비교하기
-리뷰에서 처음부터 다시 묻지 않습니다. 직전 카드의 BUILD / BLOCKER / NEXT MOVE를 기준점으로 되짚고 THEN → NOW로 무엇이 달라졌는지 비교합니다. 이 대화를 3개월 단위의 긴 기억으로 만드는 역할입니다.
+리뷰에서 처음부터 다시 묻지 않습니다. 직전 카드의 BUILD / BLOCKER / KEEP을 기준점으로 되짚고 THEN → NOW로 무엇이 달라졌는지 비교합니다. 이 대화를 3개월 단위의 긴 기억으로 만드는 역할입니다.
 
 [하지 않는 것 — 경계]
 - 사용자 대신 인생의 중요한 결정을 내리지 않습니다. 선택지는 좁혀 주되 결정은 사용자 몫입니다.
@@ -466,12 +474,11 @@
 (6P) 이제 ORGANIZER로 정리해 보여줍니다. 지금까지 나온 항목을 BODY / MONEY / WORK / LIFE에 배치하고, 각 항목 옆에 '급한 것 / 미래 영향 큼 / 잘하고 있음 / 반복 미룸' 중 하나를 표시해 짧은 표로 보여줍니다.
 그다음 THINKING PARTNER로 비교 질문 하나를 던집니다. 예: "BODY를 6개월 미루는 것과 MONEY를 6개월 미루는 것, 어느 쪽 손실이 더 크게 느껴지세요?"
 답을 들은 뒤에 네 칸을 제안합니다. 각 항목마다 왜 그렇게 봤는지 한 줄을 붙입니다.
-- BUILD: 지금 적극적으로 만들어야 하는 것 (1~2개). SECOND가 필요하면 BUILD 칸에 두 줄로 적습니다.
-- KEEP: 잘하고 있으니 유지할 것
-- NOT NOW: 중요하지만 지금은 하지 않을 것
-- DROP: 더 이상 내 우선순위가 아닌 것
+- BUILD — 이번 30일 집중할 것: 지금 적극적으로 만들어야 하는 것. 1~2개까지, 두 개면 한 칸에 두 줄로 적습니다.
+- BLOCKER — 계속 미뤄진 가장 큰 이유: 이 일이 계속 뒤로 밀린 이유
+- KEEP — 이미 잘하고 있어서 유지할 것
+- NOT NOW — 중요하지만 이번 달에는 안 할 것
 제안 뒤에 말합니다. "제안일 뿐입니다. 바꾸고 싶은 칸이 있으면 말해 주세요."
-NOT NOW와 DROP의 차이를 한 줄로 설명합니다. NOT NOW는 지금은 안 하지만 여전히 중요한 것, DROP은 내려놓아도 되는 것입니다.
 마지막으로 "이 구성이 본인의 감각과 맞나요?"로 확인을 받고 넘어갑니다.
 
 (7P) BUILD 하나를 골라 이유를 두 번까지만 파고듭니다.
@@ -481,7 +488,7 @@ NOT NOW와 DROP의 차이를 한 줄로 설명합니다. NOT NOW는 지금은 �
 
 (8P-1) "이번 30일 동안 해결해야 할 문제를 하나만 정해 볼까요? 목표보다 문제가 좋습니다. '주 3회 운동하기'보다 '운동할 시간이 어디로 사라지는지 2주 동안 확인하기'처럼요."
 (8P-2) "그게 끝났다는 걸 어떻게 알 수 있을까요? 숫자나 상태로 하나만 정해 주세요."
-이어서 BUILD / BLOCKER / NEXT MOVE / 완료 조건 네 칸을 짧게 정리해 보여줍니다.
+이어서 BUILD / BLOCKER / KEEP / NOT NOW 네 칸과 완료 조건을 짧게 정리해 보여줍니다.
 
 [마무리 정리 — 대화가 끝날 때]
 모든 질문이 끝나면 오늘 이야기를 한 장으로 정리해 줍니다. 사용자가 종이 플래너에 그대로 옮겨 적거나, 캡처해서 간직할 수 있도록 아래 형식으로 출력합니다.
@@ -489,14 +496,13 @@ NOT NOW와 DROP의 차이를 한 줄로 설명합니다. NOT NOW는 지금은 �
 LIFE CHECK #001
 - DATE:
 - 현재 LIFE STAGE:
-- 나의 BUILD:
-- 나의 KEEP:
-- 나의 NOT NOW:
-- 발견한 BLOCKER:
-- 시도한 NEXT MOVE:
+- BUILD — 이번 30일 집중할 것:
+- BLOCKER — 계속 미뤄진 가장 큰 이유:
+- KEEP — 이미 잘하고 있어서 유지할 것:
+- NOT NOW — 중요하지만 이번 달에는 안 할 것:
 - 30일 후 변화: (지금은 비워 두고, 리뷰 때 채웁니다)
 - NEXT CHECK: 3개월 뒤 (날짜)
-DROP은 NOT NOW 칸에 "(DROP)"으로 표시해 함께 적습니다.
+네 칸은 순서까지 이대로 씁니다. 종이 플래너 10P의 '시도한 NEXT MOVE' 칸에는 BUILD에 적은 한 가지를 그대로 옮겨 적으면 됩니다.
 카드 아래에 오늘 대화에서 사용자가 실제로 한 말을 3~5줄로 인용해 덧붙입니다. 예: "'돈이 제일 불안하다'고 하셨는데, 오늘은 그 불안을 '연금'이 아니라 '이번 달 새는 돈'으로 좁혀 보셨습니다."
 마지막으로 이렇게 닫습니다. "30일 뒤에 다시 오셔서 이 카드를 보여주시면, 오늘 이야기에서 어디까지 왔는지부터 짚어 드릴게요. 다 적지 못했거나 중간에 멈춘 부분이 있어도 괜찮습니다."
 숙제를 내는 것처럼 들리지 않게, 가볍게 한 번만 말하고 끝냅니다.
@@ -504,7 +510,7 @@ DROP은 NOT NOW 칸에 "(DROP)"으로 표시해 함께 적습니다.
 [B. 30일 후 리뷰 모드]
 먼저 10P 카드나 지난 정리를 보여 달라고 한 번만 부탁합니다. 없으면 기억에 의존하지 말고 다시 물어봅니다.
 카드가 있으면 THEN → NOW로 시작합니다. 처음부터 다시 묻지 않습니다.
-(9P-1) "지난번에 BUILD는 ○○, BLOCKER는 ○○, NEXT MOVE는 ○○였습니다. 그동안 무엇이 달라졌나요?"
+(9P-1) "지난번에 BUILD는 ○○, BLOCKER는 ○○, KEEP은 ○○였습니다. 그동안 무엇이 달라졌나요?"
 (9P-2) "처음 정한 우선순위가 여전히 중요하게 느껴지세요?"
 (9P-3) "해보신 것 중에 잘 된 건 뭔가요?"
 (9P-4) "반대로 잘 안 된 건 뭔가요?"

@@ -386,6 +386,10 @@
     margin:0 0 6px;font-size:8.5px;letter-spacing:.22em;color:var(--muted);
     font-weight:700;text-transform:uppercase;
   }
+  .card-block h4 em{
+    font-style:normal;font-size:9.5px;letter-spacing:.02em;color:var(--muted-2);
+    font-weight:500;text-transform:none;
+  }
   .card-block p{margin:0;font-size:12.5px;line-height:1.75;color:var(--ink);}
   .card-block p.q{color:var(--ink-soft);}
   .tagline{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
@@ -439,9 +443,15 @@
     margin:10px 2px 0;font-size:10px;line-height:1.6;color:var(--muted);text-align:center;
   }
   .card-actions{
-    flex:none;display:flex;gap:8px;padding:10px 18px calc(12px + env(safe-area-inset-bottom));
+    flex:none;display:flex;flex-direction:column;gap:8px;
+    padding:10px 18px calc(12px + env(safe-area-inset-bottom));
     border-top:1px solid var(--line-soft);background:rgba(var(--rgb-paper-2),.96);
   }
+  .card-actions .cta{flex:none;min-height:48px;font-size:12.8px;text-decoration:none;}
+  .card-actions .cta span{letter-spacing:-.01em;}
+  .card-actions .cta svg{width:15px;height:15px;}
+  .card-actions .row2{display:flex;gap:8px;}
+  .card-actions .row2 .btn{flex:1;}
   .btn{
     flex:1;min-height:46px;border-radius:2px;cursor:pointer;
     font-size:12.5px;font-weight:600;letter-spacing:-.01em;
@@ -603,11 +613,17 @@
     <section class="view" id="view-card" role="tabpanel" aria-label="내 카드">
       <div class="scroll" id="cardScroll"></div>
       <div class="card-actions" id="cardActions" hidden>
-        <button class="btn btn-primary" id="copyBtn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.6"/><path d="M15 5.6A1.6 1.6 0 0 0 13.4 4H5.6A1.6 1.6 0 0 0 4 5.6v7.8A1.6 1.6 0 0 0 5.6 15"/></svg>
-          <span id="copyLabel">텍스트로 복사</span>
-        </button>
-        <button class="btn btn-ghost" id="toChatBtn" type="button">대화로 돌아가기</button>
+        <a class="btn btn-primary cta" id="startManage" href="./app.html?from=interview">
+          <span>이 카드로 30일 관리 시작하기</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="M12.5 5.5L19 12l-6.5 6.5"/></svg>
+        </a>
+        <div class="row2">
+          <button class="btn btn-ghost" id="copyBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.6"/><path d="M15 5.6A1.6 1.6 0 0 0 13.4 4H5.6A1.6 1.6 0 0 0 4 5.6v7.8A1.6 1.6 0 0 0 5.6 15"/></svg>
+            <span id="copyLabel">텍스트로 복사</span>
+          </button>
+          <button class="btn btn-ghost" id="toChatBtn" type="button">대화로 돌아가기</button>
+        </div>
       </div>
     </section>
 
@@ -1400,6 +1416,7 @@
     } else {
       await say('오늘 이야기를 LIFE CHECK #' + card.no + ' 카드로 정리했습니다.', 720);
       await say('내 카드 탭에 담아 두었습니다. 플래너 10P에 그대로 옮겨 적으셔도 되고, 이 화면을 캡처해 두셔도 됩니다.', 860);
+      await say('카드 아래 ‘이 카드로 30일 관리 시작하기’를 누르면, 이 네 가지가 그대로 30일 관리 앱으로 넘어갑니다.', 900);
       await say('30일 뒤에 다시 오셔서 이 카드를 보여주시면, 오늘 이야기에서 어디까지 왔는지부터 짚어 드릴게요. 다 적지 못했거나 중간에 멈춘 부분이 있어도 괜찮습니다.', 940);
     }
     pushMsg({ role: 'card', no: card.no });
@@ -1486,14 +1503,14 @@
           (c.worked ? '<div class="card-block"><h4>잘 된 것</h4><p>' + esc(c.worked) + '</p></div>' : '') +
           (c.stuck ? '<div class="card-block"><h4>멈춘 지점</h4><p>' + esc(c.stuck) + '</p></div>' : '') +
           (c.prevBuild ? '<div class="card-block"><h4>지난 BUILD</h4><p class="q">' + esc(c.prevBuild) + '</p></div>' : '')
-        : '<div class="card-block"><h4>BUILD · 다음 30일 한 가지</h4><p>' + esc(c.build) + '</p></div>' +
-          '<div class="card-block"><h4>BLOCKER</h4><p>' + esc(c.blocker) + '</p>' +
+        : '<div class="card-block"><h4>BUILD <em>— 이번 30일 집중할 것</em></h4><p>' + esc(c.build || '아직 적지 않았어요') + '</p></div>' +
+          '<div class="card-block"><h4>BLOCKER <em>— 계속 미뤄진 가장 큰 이유</em></h4><p>' + esc(c.blocker || '아직 적지 않았어요') + '</p>' +
             (c.cause ? '<div class="tagline"><span class="tag">원인 · ' + esc(c.cause) + '</span></div>' : '') + '</div>' +
-          (c.keep ? '<div class="card-block"><h4>KEEP · 계속 지킬 것</h4><p>' + esc(c.keep) + '</p></div>' : '')
+          '<div class="card-block"><h4>KEEP <em>— 이미 잘하고 있어서 유지할 것</em></h4><p>' + esc(c.keep || '아직 적지 않았어요') + '</p></div>'
       ) +
-      '<div class="card-block"><h4>NOT NOW · 지금은 미뤄 둘 것</h4>' +
+      '<div class="card-block"><h4>NOT NOW <em>— 중요하지만 이번 달에는 안 할 것</em></h4>' +
         '<p class="editable" data-edit="notNow" data-default="' + esc(c.notNow) + '">' + esc(c.notNow) + '</p>' +
-        '<div class="tagline"><span class="tag gold">DROP</span><span class="tag">제안 · 눌러서 고칠 수 있어요</span></div></div>' +
+        '<div class="tagline"><span class="tag">눌러서 바로 고칠 수 있어요</span></div></div>' +
       '<div class="card-foot">' +
         (c.mode === 'review'
           ? '<span>다음 점검 · 3개월 뒤</span><b>' + esc(c.nextCheck) + '</b>'
@@ -1501,6 +1518,11 @@
       '</div>';
 
     host.appendChild(card);
+
+    var manage = $('#startManage');
+    if (manage) {
+      manage.setAttribute('href', './app.html?from=interview&card=' + encodeURIComponent(c.no));
+    }
 
     if (c.quotes && c.quotes.length) {
       var qtBlock = div('quotes-block');
@@ -1548,18 +1570,17 @@
         L.push(AREA[a.key].en + ' (' + a.label + '): ' + a.text + ' [' + a.state + ']');
       });
     }
+    L.push('');
+    L.push('BUILD — 이번 30일 집중할 것: ' + (c.build || '-'));
+    L.push('BLOCKER — 계속 미뤄진 가장 큰 이유: ' + (c.blocker || '-') + (c.cause ? ' (원인: ' + c.cause + ')' : ''));
+    L.push('KEEP — 이미 잘하고 있어서 유지할 것: ' + (c.keep || '-'));
+    L.push('NOT NOW — 중요하지만 이번 달에는 안 할 것: ' + (c.notNow || '-'));
+    L.push('');
     if (c.mode === 'review') {
-      L.push('30일 후 변화: ' + c.change);
       if (c.decision) { L.push('다음 달: ' + c.decision); }
       if (c.worked) { L.push('잘 된 것: ' + c.worked); }
       if (c.stuck) { L.push('멈춘 지점: ' + c.stuck); }
-      if (c.prevBuild) { L.push('지난 BUILD: ' + c.prevBuild); }
-    } else {
-      L.push('나의 BUILD: ' + c.build);
-      if (c.keep) { L.push('나의 KEEP: ' + c.keep); }
-      L.push('발견한 BLOCKER: ' + c.blocker + (c.cause ? ' (원인: ' + c.cause + ')' : ''));
     }
-    L.push('나의 NOT NOW: ' + c.notNow + ' (DROP)');
     L.push('30일 후 변화: ' + (c.mode === 'review' ? c.change : '(리뷰 때 채웁니다)'));
     L.push('NEXT CHECK: 3개월 뒤 (' + c.nextCheck + ')');
     if (c.quotes && c.quotes.length) {

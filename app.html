@@ -181,6 +181,10 @@
     margin:0 0 5px;font-size:8.5px;letter-spacing:.22em;color:var(--muted);
     font-weight:700;text-transform:uppercase;
   }
+  .card-block h4 em{
+    font-style:normal;font-size:9.5px;letter-spacing:.02em;color:var(--muted-2);
+    font-weight:500;text-transform:none;
+  }
   .card-block p{margin:0;font-size:12.5px;line-height:1.72;color:var(--ink);}
   .card-block p.soft{color:var(--ink-soft);}
   .act-list{list-style:none;margin:0;padding:0;}
@@ -784,7 +788,7 @@
     return {
       ver: 1,
       tab: 'today',
-      card: null,          // { direction, a1, a2, outcome, start, no, dateText, source }
+      card: null,          // { direction, build, blocker, keep, notNow, outcome, start, no, dateText, source }
       cardOpen: false,
       checkins: {},        // 'YYYY-MM-DD' → { state, memo, at }
       todos: [],           // { id, text, scope, done, created }
@@ -808,17 +812,34 @@
       S.checkins = S.checkins || {};
       S.todos = S.todos || [];
       S.reviews = S.reviews || {};
+      S.card = normalizeCard(S.card);
       return true;
     } catch (e) { return false; }
   }
 
   /* ── 인터뷰 앱 카드 읽기 ─────────────────── */
-  function readSourceCard() {
+  /* 이전 버전 카드(a1 · a2)를 새 네 가지 칸(build · keep)으로 옮깁니다. */
+  function normalizeCard(o) {
+    if (!o || typeof o !== 'object') { return o; }
+    if (o.build == null && o.a1 != null) { o.build = o.a1; }
+    if (o.keep == null && o.a2 != null) { o.keep = o.a2; }
+    if (o.blocker == null) { o.blocker = ''; }
+    if (o.notNow == null) { o.notNow = ''; }
+    if (o.build == null) { o.build = ''; }
+    if (o.keep == null) { o.keep = ''; }
+    return o;
+  }
+  function readSourceCard(no) {
     try {
       var raw = localStorage.getItem(SRC_KEY);
       if (!raw) { return null; }
       var o = JSON.parse(raw);
       if (!o || !o.cards || !o.cards.length) { return null; }
+      if (no) {
+        for (var i = 0; i < o.cards.length; i++) {
+          if (String(o.cards[i].no) === String(no)) { return o.cards[i]; }
+        }
+      }
       return o.cards[o.cards.length - 1];
     } catch (e) { return null; }
   }
@@ -834,8 +855,10 @@
     var keep = String(c.keep || '').trim();
     return {
       direction: String(c.headline || build || '').trim(),
-      a1: build,
-      a2: keep,
+      build: build,
+      blocker: String(c.blocker || '').trim(),
+      keep: keep,
+      notNow: String(c.notNow || '').trim(),
       outcome: String(c.change || '').trim() || '30일 뒤, 이 한 가지가 하루에 자연스럽게 남아 있는 것',
       start: start,
       no: c.no == null ? null : c.no,
@@ -908,15 +931,19 @@
      3. 카드 폼
      ══════════════════════════════════════════ */
   function cformHTML(v) {
-    v = v || {};
+    v = normalizeCard(v || {});
     var start = v.start || todayKey();
     return '' +
       '<div class="row"><label for="f-direction">이번 달 방향</label>' +
         '<textarea class="ta" id="f-direction" data-k="direction" rows="2" placeholder="예: 몸이 먼저, 나머지는 그다음">' + esc(v.direction || '') + '</textarea></div>' +
-      '<div class="row"><label for="f-a1">핵심 액션 1</label>' +
-        '<input class="inp" id="f-a1" data-k="a1" type="text" placeholder="예: 평일 아침 20분 걷기" value="' + esc(v.a1 || '') + '"></div>' +
-      '<div class="row"><label for="f-a2">핵심 액션 2 <em>선택</em></label>' +
-        '<input class="inp" id="f-a2" data-k="a2" type="text" placeholder="예: 11시 30분에 눕기" value="' + esc(v.a2 || '') + '"></div>' +
+      '<div class="row"><label for="f-build">BUILD <em>이번 30일 집중할 것</em></label>' +
+        '<input class="inp" id="f-build" data-k="build" type="text" placeholder="예: 평일 아침 20분 걷기" value="' + esc(v.build || '') + '"></div>' +
+      '<div class="row"><label for="f-blocker">BLOCKER <em>계속 미뤄진 가장 큰 이유</em></label>' +
+        '<input class="inp" id="f-blocker" data-k="blocker" type="text" placeholder="예: 퇴근하면 무엇부터 할지 매번 다시 고민해서" value="' + esc(v.blocker || '') + '"></div>' +
+      '<div class="row"><label for="f-keep">KEEP <em>이미 잘하고 있어서 유지할 것</em></label>' +
+        '<input class="inp" id="f-keep" data-k="keep" type="text" placeholder="예: 주말 아침은 가족과 보내기" value="' + esc(v.keep || '') + '"></div>' +
+      '<div class="row"><label for="f-notnow">NOT NOW <em>중요하지만 이번 달에는 안 할 것</em></label>' +
+        '<input class="inp" id="f-notnow" data-k="notNow" type="text" placeholder="예: 연금·투자 공부는 다음 달로" value="' + esc(v.notNow || '') + '"></div>' +
       '<div class="row"><label for="f-outcome">30일 후 변화</label>' +
         '<textarea class="ta" id="f-outcome" data-k="outcome" rows="2" placeholder="예: 30일 뒤 계단이 덜 힘들어져 있는 것">' + esc(v.outcome || '') + '</textarea></div>' +
       '<div class="row"><label for="f-start">시작일</label>' +
@@ -930,7 +957,7 @@
     return o;
   }
   function validCard(o) {
-    return !!(o.direction || o.a1);
+    return !!(o.direction || o.build);
   }
 
   /* ══════════════════════════════════════════
@@ -954,20 +981,22 @@
     var n = dayNum(todayKey());
     var dTxt = n < 1 ? 'D' + n : (n > 30 ? 'D+30' : 'D+' + (n - 1));
     var rangeTo = keyOf(addDays(parseKey(start), 29));
-    var acts = '';
-    if (c.a1) {
-      acts += '<li><span class="act-mark">①</span><span class="act-text">' + esc(c.a1) + '</span></li>';
-    }
-    if (c.a2) {
-      acts += '<li><span class="act-mark">②</span><span class="act-text">' + esc(c.a2) + '</span></li>';
-    }
     var open = S.cardOpen;
     var inline = '';
     if (!open) {
       var parts = [];
-      if (c.a1) { parts.push('<span class="ia">①</span>' + esc(c.a1)); }
-      if (c.a2) { parts.push('<span class="ia">②</span>' + esc(c.a2)); }
-      inline = '<p class="act-inline">' + (parts.join('<span class="sep">·</span>') || '<span style="color:var(--muted)">아직 핵심 액션을 정하지 않았어요</span>') + '</p>';
+      if (c.build) { parts.push('<span class="ia">BUILD</span>' + esc(c.build)); }
+      if (c.keep) { parts.push('<span class="ia">KEEP</span>' + esc(c.keep)); }
+      inline = '<p class="act-inline">' + (parts.join('<span class="sep">·</span>') || '<span style="color:var(--muted)">아직 BUILD·KEEP을 정하지 않았어요</span>') + '</p>';
+    }
+    var blocks = '';
+    if (open) {
+      blocks =
+        '<div class="card-block"><h4>BUILD <em>— 이번 30일 집중할 것</em></h4><p>' + esc(c.build || '아직 적지 않았어요') + '</p></div>' +
+        '<div class="card-block"><h4>BLOCKER <em>— 계속 미뤄진 가장 큰 이유</em></h4><p class="soft">' + esc(c.blocker || '아직 적지 않았어요') + '</p></div>' +
+        '<div class="card-block"><h4>KEEP <em>— 이미 잘하고 있어서 유지할 것</em></h4><p>' + esc(c.keep || '아직 적지 않았어요') + '</p></div>' +
+        '<div class="card-block"><h4>NOT NOW <em>— 중요하지만 이번 달에는 안 할 것</em></h4><p class="soft">' + esc(c.notNow || '아직 적지 않았어요') + '</p></div>' +
+        '<div class="card-block"><h4>30일 후 변화</h4><p class="soft">' + esc(c.outcome || '아직 적지 않았어요') + '</p></div>';
     }
     return '' +
     '<div class="lifecard' + (open ? '' : ' compact') + '" id="lifecard">' +
@@ -978,10 +1007,7 @@
       (open ? '<div class="card-date">' + (c.dateText ? esc(c.dateText) + ' · ' : '') + '30일 여정</div>' +
       '<div class="card-orn"><span></span><i></i></div>' : '') +
       '<p class="card-headline' + (open ? '' : ' clamp') + '">' + esc(c.direction || '이번 달 방향을 적어 주세요') + '</p>' +
-      (open
-        ? '<div class="card-block"><h4>핵심 액션</h4><ul class="act-list">' + (acts || '<li><span class="act-text" style="color:var(--muted)">아직 정하지 않았어요</span></li>') + '</ul></div>' +
-          '<div class="card-block"><h4>30일 후 변화</h4><p class="soft">' + esc(c.outcome || '아직 적지 않았어요') + '</p></div>'
-        : inline) +
+      (open ? blocks : inline) +
       '<div class="card-foot"><span>' + esc(mdot(start)) + ' – ' + esc(mdot(rangeTo)) + '</span><b>' + dTxt + ' · ' + Math.max(1, Math.min(30, n)) + '/30</b></div>' +
       '<button class="card-toggle' + (open ? ' up' : '') + '" id="cardToggle" type="button">' +
         '<span>' + (open ? '접기' : '펼치기') + '</span>' + ICO_DOWN +
@@ -998,7 +1024,7 @@
     var c = S.card;
     var n = dayNum(todayKey());
     var dTxt = n < 1 ? 'D' + n : (n > 30 ? 'D+30' : 'D+' + (n - 1));
-    var acts = [c.a1, c.a2].filter(Boolean).join(' · ');
+    var acts = [c.build, c.keep].filter(Boolean).join(' · ');
     return '' +
       '<button class="strip" id="stripBtn" type="button" aria-label="내 LIFE CHECK 카드 보기">' +
         '<span class="strip-k">LIFE CHECK</span>' +
@@ -1133,7 +1159,7 @@
     if (sv) {
       sv.addEventListener('click', function () {
         var o = readCform($('#setupForm'));
-        if (!validCard(o)) { toast('이번 달 방향이나 핵심 액션을 한 줄 적어 주세요.'); return; }
+        if (!validCard(o)) { toast('이번 달 방향이나 BUILD를 한 줄 적어 주세요.'); return; }
         o.start = o.start || todayKey();
         o.source = 'manual';
         S.card = o;
@@ -1279,7 +1305,7 @@
 
       '<div class="sec">' +
         '<div class="sec-head"><span class="k">Mini To-do</span><span class="n">' + todoCount() + '</span></div>' +
-        '<h3 class="sec-title">핵심 액션에 붙여 둘 할 일</h3>' +
+        '<h3 class="sec-title">이번 30일에 붙여 둘 할 일</h3>' +
         '<div class="panel">' +
           '<div class="scope" id="scope">' +
             '<button type="button" data-scope="today" class="on">오늘</button>' +
@@ -1318,7 +1344,7 @@
     }
     var html = group('today', '오늘') + group('week', '이번 주');
     if (!html) {
-      return '<div class="todo-empty">아직 할 일이 없어요.<br>핵심 액션을 오늘 할 수 있는 크기로 잘라 적어 보세요.</div>';
+      return '<div class="todo-empty">아직 할 일이 없어요.<br>BUILD를 오늘 할 수 있는 크기로 잘라 적어 보세요.</div>';
     }
     return html;
   }
@@ -1600,7 +1626,10 @@
     L.push('MY LIFE PT — 30일 체크업 기록');
     L.push('기간: ' + mdot(keyOf(cardStart())) + ' – ' + mdot(keyOf(addDays(cardStart(), 29))) + ' (' + dLabel(todayKey()) + ')');
     L.push('이번 달 방향: ' + (c.direction || '-'));
-    L.push('핵심 액션: ' + [c.a1, c.a2].filter(Boolean).join(' / ') || '-');
+    L.push('BUILD — 이번 30일 집중할 것: ' + (c.build || '-'));
+    L.push('BLOCKER — 계속 미뤄진 가장 큰 이유: ' + (c.blocker || '-'));
+    L.push('KEEP — 이미 잘하고 있어서 유지할 것: ' + (c.keep || '-'));
+    L.push('NOT NOW — 중요하지만 이번 달에는 안 할 것: ' + (c.notNow || '-'));
     L.push('30일 후 변화: ' + (c.outcome || '-'));
     L.push('');
     L.push('■ 체크업 · ' + counts.any + '일 / 30일');
@@ -1673,8 +1702,10 @@
   function exampleCard() {
     return {
       direction: '몸이 먼저, 나머지는 그다음. 이번 30일은 ‘아침 20분 걷기’ 하나에 걸어 보기로.',
-      a1: '평일 아침 7시, 집 앞 공원 20분 걷기',
-      a2: '잠들기 전 휴대폰 내려놓고 11시 30분에 눕기',
+      build: '평일 아침 7시, 집 앞 공원 20분 걷기',
+      blocker: '퇴근하면 무엇부터 할지 매번 다시 고민하다가 그냥 눕는 것',
+      keep: '주말 아침은 가족과 보내기',
+      notNow: '연금·투자 공부는 다음 달로 미뤄 두기',
       outcome: '30일 뒤, 아침이 예전보다 가볍고 계단이 덜 힘들어져 있는 것',
       start: todayKey(),
       no: null,
@@ -1722,6 +1753,36 @@
   function init() {
     var had = restore();
 
+    /* index.html 인터뷰 카드에서 바로 넘어온 경우 (?from=interview) */
+    var fromInterview = false;
+    try {
+      var qs = new URLSearchParams(location.search);
+      fromInterview = qs.get('from') === 'interview';
+      if (fromInterview) {
+        var wantNo = qs.get('card');
+        var src = readSourceCard(wantNo);
+        if (src) {
+          var incoming = cardFromSource(src);
+          var sameOne = S.card && String(S.card.no) === String(incoming.no) && S.card.start === incoming.start;
+          if (sameOne) {
+            // 이미 같은 카드를 이어 쓰고 있으면, 앱에서 고친 내용을 그대로 둡니다.
+            S.cardOpen = true;
+            toast('인터뷰 카드 #' + (incoming.no || '') + '를 그대로 이어서 씁니다.');
+          } else {
+            S.card = incoming;
+            S.cardOpen = true;
+            S.noAutoLink = false;
+            S.tab = 'today';
+            had = true;
+            toast('인터뷰 카드 #' + (incoming.no || '') + '를 불러왔어요. 오늘부터 체크업하면 됩니다.');
+          }
+          save();
+        }
+        // 주소에서 파라미터를 지워, 새로고침해도 방금 고친 카드를 덮어쓰지 않게 합니다.
+        try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      }
+    } catch (e) {}
+
     all('.tab').forEach(function (b) {
       b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
     });
@@ -1736,8 +1797,8 @@
 
     $('#cardSave').addEventListener('click', function () {
       var o = readCform($('#sheetForm'));
-      if (!validCard(o)) { toast('이번 달 방향이나 핵심 액션을 한 줄 적어 주세요.'); return; }
-      var prev = S.card || {};
+      if (!validCard(o)) { toast('이번 달 방향이나 BUILD를 한 줄 적어 주세요.'); return; }
+      var prev = normalizeCard(S.card || {});
       o.start = o.start || prev.start || todayKey();
       o.no = prev.no == null ? null : prev.no;
       o.dateText = prev.dateText || '';
