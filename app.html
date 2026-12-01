@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest-app.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>MY LIFE PT — 목표 세팅 · 30일 체크업 · 매니지먼트</title>
+<title>MY LIFE PT — 30일 실행계획 · 체크업 · 매니지먼트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -799,6 +799,41 @@
   .setup-tools{display:flex;justify-content:center;margin:14px 0 0;}
   .setup-cta{padding-bottom:calc(10px + env(safe-area-inset-bottom));}
 
+  /* ── BUILD 실행 블록 ──────────────────────────── */
+  .build-panel{
+    padding-top:15px;
+    background:linear-gradient(180deg,rgba(var(--rgb-sage-pale),.38),rgba(var(--rgb-paper),.97) 66%);
+    border-color:rgba(var(--rgb-sage-soft),.62);
+  }
+  .build-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px;}
+  .build-tag{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:8px;letter-spacing:.2em;font-weight:700;color:var(--paper-lit);
+    background:var(--sage);padding:4px 8px 3px;border-radius:2px;
+  }
+  .build-tag svg{width:8px;height:8px;}
+  .build-from{font-size:8.5px;letter-spacing:.02em;color:var(--muted);}
+  .build-q{font-family:var(--serif);font-size:11.5px;font-weight:500;letter-spacing:-.01em;color:var(--ink-soft);margin:0 0 3px;}
+  .build-inp{font-size:15.5px;font-weight:500;}
+  .build-inp::placeholder{font-size:12.5px;}
+  .build-div{height:1px;background:rgba(var(--rgb-line-warm),.95);margin:15px 0 13px;}
+  .build-cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:3px;}
+  .build-cap .q{font-size:10.5px;letter-spacing:.005em;color:var(--ink-soft);font-weight:600;}
+  .build-cap .n{font-size:9px;color:var(--muted);}
+  .bt-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:17px 0 0;}
+  .bt-head .goal-cap{margin:0;text-transform:none;letter-spacing:.02em;font-size:9.5px;color:var(--ink-soft);}
+  .bt-head .n{font-size:9px;color:var(--muted);}
+  .sec-note{margin:0 2px 11px;font-size:10.5px;line-height:1.78;color:var(--muted);}
+
+  /* 오늘 · 매니지먼트 BUILD 카드 */
+  .bd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;}
+  .bd-lab{display:inline-flex;align-items:center;gap:7px;}
+  .bd-badge{font-size:7.5px;letter-spacing:.18em;font-weight:700;color:var(--paper-lit);background:var(--sage);padding:3px 7px 2px;border-radius:2px;}
+  .bd-lab b{font-family:var(--serif);font-size:14px;font-weight:500;letter-spacing:-.01em;color:var(--ink);}
+  .bd-outcome{margin:4px 0 3px;font-size:10px;line-height:1.65;color:var(--muted);}
+  .bd-outcome b{color:var(--sage-deep);font-weight:700;letter-spacing:.02em;margin-right:4px;}
+  .today-build .panel{border-color:rgba(var(--rgb-sage-soft),.55);background:linear-gradient(180deg,rgba(var(--rgb-sage-pale),.3),rgba(var(--rgb-paper),.97) 60%);}
+
   /* ── 2단계 진행 ─────────────────────────────── */
   .prog-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;}
   .prog-top .pl{font-size:8.5px;letter-spacing:.22em;color:var(--muted);font-weight:700;text-transform:uppercase;}
@@ -862,9 +897,9 @@
 
   <header class="appbar">
     <div class="brand"><b>MY LIFE PT</b><i>30 DAY</i></div>
-    <button class="card-btn" id="headBtn" type="button" aria-label="목표·카테고리 설정">
+    <button class="card-btn" id="headBtn" type="button" aria-label="30일 실행계획 설정">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h9M17 6.5h3M4 17.5h3M11 17.5h9"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="17.5" r="2"/></svg>
-      <span id="headBtnLabel">목표 설정</span>
+      <span id="headBtnLabel">실행계획</span>
     </button>
   </header>
 
@@ -875,11 +910,11 @@
       <div class="scroll cover-scroll" id="coverScroll"></div>
     </section>
 
-    <!-- 1단계 · 목표 & 투두 세팅 -->
-    <section class="view" id="view-setup" aria-label="목표·카테고리 세팅">
+    <!-- 1단계 · 30일 실행계획 세팅 -->
+    <section class="view" id="view-setup" aria-label="30일 실행계획 세팅">
       <div class="scroll" id="setupScroll"></div>
       <div class="setup-cta">
-        <button class="btn btn-primary" id="startBtn" type="button">이 목표로 30일 시작하기 →</button>
+        <button class="btn btn-primary" id="startBtn" type="button">이 BUILD로 30일 시작하기 →</button>
       </div>
     </section>
 
@@ -941,6 +976,7 @@
      ══════════════════════════════════════════ */
   var KEY = 'mylifept_manager_v1';
   var SRC_KEY = 'mylifept_webapp_v1';
+  var BK = 'build';         // 핵심 BUILD 가상 카테고리 키
   var addCatOpen = false;   // '카테고리 직접 추가' 입력창 열림
 
   var CATS = [
@@ -1060,6 +1096,11 @@
       coverDone: false,  // 표지를 한 번 넘겼는지
       coverName: '',     // 표지에 적은 '이번 30일의 이름'
       custom: [],        // 직접 추가한 카테고리 [{k,ko,en,line,ph}]
+      build: '',         // 이번 30일 핵심(BUILD) 한 줄
+      outcome: '',       // 30일 후 원하는 상태 한 줄
+      buildTodos: [],    // 핵심 실행 투두 [{id,text,done,created}]
+      srcId: '',         // 마지막으로 연결한 LIFE CHECK 카드 식별자
+      buildFromCard: '', // 카드에서 자동으로 채운 BUILD 값
       start: null,       // 'YYYY-MM-DD' · 30일 첫날
       cats: freshCats(), // { body:{on,goal,todos:[{id,text,done,created}]} ... }
       checks: {},        // 'YYYY-MM-DD' → { state, memo, at }
@@ -1102,6 +1143,17 @@
         });
       });
 
+      /* 핵심 BUILD · 실행 투두 */
+      S.build = String(o.build || '').trim();
+      S.outcome = String(o.outcome || '');
+      S.buildTodos = (Array.isArray(o.buildTodos) ? o.buildTodos : [])
+        .filter(function (t) { return t && t.text; })
+        .map(function (t) {
+          return { id: String(t.id || newId()), text: String(t.text), done: !!t.done, created: t.created || '' };
+        });
+      S.srcId = String(o.srcId || '');
+      S.buildFromCard = String(o.buildFromCard || '');
+
       var srcCats = o.cats || {};
       S.cats = {};
       catList().forEach(function (c) {
@@ -1143,7 +1195,14 @@
      2. 30일 계산
      ══════════════════════════════════════════ */
   function activeCats() { return catList().filter(function (c) { return S.cats[c.k] && S.cats[c.k].on; }); }
-  function hasPlan() { return !!(S.start && activeCats().length); }
+
+  /* ── 핵심 BUILD ──────────────────────────── */
+  function buildText() { return String(S.build || '').trim(); }
+  function outcomeText() { return String(S.outcome || '').trim(); }
+  function buildList() { return Array.isArray(S.buildTodos) ? S.buildTodos : []; }
+  function hasBuild() { return !!(buildText() || buildList().length); }
+  function catTodos(k) { return k === BK ? buildList() : (S.cats[k] ? S.cats[k].todos : []); }
+  function hasPlan() { return !!(S.start && (hasBuild() || activeCats().length)); }
   function startDate() { return S.start ? parseKey(S.start) : today(); }
   function endDate() { return addDays(startDate(), 29); }
   function dayNum(k) { return diffDays(startDate(), parseKey(k)) + 1; }
@@ -1202,6 +1261,7 @@
   /* ── 투두 · 달성 ─────────────────────────── */
   function allTodos() {
     var out = [];
+    buildList().forEach(function (t) { out.push({ cat: BK, id: t.id, text: t.text }); });
     activeCats().forEach(function (c) {
       S.cats[c.k].todos.forEach(function (t) { out.push({ cat: c.k, id: t.id, text: t.text }); });
     });
@@ -1215,7 +1275,7 @@
   }
   function catDoneToday(k) {
     var m = doneMap(todayKey());
-    return S.cats[k].todos.filter(function (t) { return m[t.id]; }).length;
+    return catTodos(k).filter(function (t) { return m[t.id]; }).length;
   }
   function daysDone(id) {
     var n = 0, lim = todayKey();
@@ -1225,7 +1285,7 @@
     return n;
   }
   function catRatio(k) {
-    var list = S.cats[k].todos;
+    var list = catTodos(k);
     if (!list.length) { return 0; }
     var el = elapsedDays(), sum = 0;
     list.forEach(function (t) { sum += Math.min(1, daysDone(t.id) / el); });
@@ -1287,7 +1347,28 @@
       return o.cards[o.cards.length - 1];
     } catch (e) { return null; }
   }
-  function lifeCardHTML(src) {
+  /* 인터뷰 카드의 BUILD·30일 후 변화를 세팅 상단으로 한 번만 옮겨 옵니다. */
+  function cardIdOf(src) {
+    return String(src.no != null ? src.no : '') + '|' + String(src.date || '') + '|' + String(src.build || '');
+  }
+  function linkSourceCard() {
+    var src = readSourceCard();
+    if (!src) { return false; }
+    var id = cardIdOf(src);
+    var b = String(src.build || '').trim();
+    var c = String(src.change || '').trim();
+    var mine = buildText();
+    var blank = !mine;
+    var untouched = !!S.buildFromCard && mine === String(S.buildFromCard).trim() && id !== S.srcId;
+    if (b && (blank || untouched)) {
+      S.build = b;
+      S.buildFromCard = b;
+      if (!outcomeText() && c) { S.outcome = c; }
+    }
+    S.srcId = id;
+    return true;
+  }
+  function lifeCardHTML(src, note) {
     var open = S.cardOpen;
     var head = String(src.headline || src.build || '').trim() || '내 LIFE CHECK 방향';
     var no = src.no != null ? '#' + String(src.no).padStart(3, '0') : '나의 카드';
@@ -1316,7 +1397,7 @@
         (open ? blocks : inline) +
         '<button class="card-toggle' + (open ? ' up' : '') + '" id="cardToggle" type="button"><span>' + (open ? '접기' : '방향 자세히') + '</span>' + ICO_DOWN + '</button>' +
       '</div>' +
-      '<p class="lc-note">이 방향을 보며 아래에서 목표를 세워 보세요.</p>';
+      '<p class="lc-note">' + (note || '이 방향을 보며 아래에서 목표를 세워 보세요.') + '</p>';
   }
 
   /* ══════════════════════════════════════════
@@ -1430,13 +1511,49 @@
     '</div>';
   }
 
+  function buildTodoRowsHTML() {
+    var rows = buildList().map(function (t) {
+      return '<div class="todo" data-srow="' + esc(t.id) + '">' +
+        '<span class="box" aria-hidden="true"></span>' +
+        '<span class="tx">' + esc(t.text) + '</span>' +
+        '<button class="del" type="button" data-bdel="' + esc(t.id) + '" aria-label="삭제">×</button>' +
+      '</div>';
+    }).join('');
+    if (!rows) {
+      rows = '<div class="td-empty">' + (buildText() ?
+        '이 BUILD를 매일 할 수 있는 작은 행동으로 쪼개 보세요. 예: 카드값 내역 훑기 · 구독 목록 적기' :
+        '위에 이번 30일의 핵심을 먼저 한 줄 적어 보세요.') + '</div>';
+    }
+    return rows;
+  }
+
+  /* 세팅 상단 — 핵심 BUILD 실행 블록 */
+  function buildBlockHTML() {
+    var fromCard = !!(S.buildFromCard && buildText() && buildText() === String(S.buildFromCard).trim());
+    return '<div class="panel build-panel">' +
+      '<div class="build-top">' +
+        '<span class="build-tag">' + ICO_CHECK + 'BUILD</span>' +
+        '<span class="build-from">' + (fromCard ? 'LIFE CHECK에서 가져옴' : '이번 30일의 중심') + '</span>' +
+      '</div>' +
+      '<p class="build-q">이번 30일 가장 중요한 한 가지</p>' +
+      '<input class="goal-inp build-inp" id="buildInp" type="text" value="' + esc(S.build || '') + '" placeholder="예: 새는 지출 한 항목을 찾아 줄이기" enterkeyhint="done" autocomplete="off" maxlength="60" aria-label="이번 30일 핵심(BUILD)">' +
+      '<div class="build-div"></div>' +
+      '<div class="build-cap"><span class="q">30일 후 어떤 상태면 좋을까요?</span><span class="n">한 줄</span></div>' +
+      '<input class="goal-inp" id="outInp" type="text" value="' + esc(S.outcome || '') + '" placeholder="예: 새는 지출 한 항목을 찾아 실제로 줄였다" enterkeyhint="done" autocomplete="off" maxlength="80" aria-label="30일 후 원하는 상태">' +
+      '<div class="bt-head"><span class="goal-cap">핵심 실행 투두</span><span class="n">' + buildList().length + '개</span></div>' +
+      '<div class="td-list">' + buildTodoRowsHTML() + '</div>' +
+      '<form class="td-add" id="buildAddForm" autocomplete="off">' +
+        '<input type="text" id="buildAddInp" placeholder="+ 투두 추가" aria-label="핵심 실행 투두 추가" enterkeyhint="done">' +
+        '<button type="submit">추가</button>' +
+      '</form>' +
+    '</div>';
+  }
+
   function renderSetup() {
     var host = $('#setupScroll');
     var src = readSourceCard();
     var on = activeCats();
     var list = catList();
-    var empty = on.length ? '' :
-      '<div class="sec"><div class="empty-cats">위에서 큰 카테고리를 하나 이상 골라 주세요.<br>몸·돈·일·관계를 같이 세워도 되고, 직접 추가한 카테고리도 함께 쓸 수 있어요.</div></div>';
 
     var addBlock = addCatOpen ?
       '<div class="cat-add-box">' +
@@ -1450,17 +1567,25 @@
       '<button class="cat-add-btn" id="catAddBtn" type="button">+ 카테고리 직접 추가</button>';
 
     host.innerHTML = '' +
-      '<div class="view-head"><h2>목표 · 카테고리 세팅</h2><span class="sub">STEP 1</span></div>' +
+      '<div class="view-head"><h2>30일 실행계획</h2><span class="sub">STEP 1</span></div>' +
       '<p class="setup-lead">' + (String(S.coverName || '').trim() ? '<b>' + esc(S.coverName) + '</b> · ' : '') +
-        '이번 30일, 어디에 걸어 볼까요. 큰 카테고리를 여럿 골라도 좋아요.</p>' +
-      (src ? lifeCardHTML(src) : '') +
+        '방향 한 줄을, 매일 할 수 있는 일로 옮겨 볼게요.</p>' +
       '<div class="sec">' +
-        '<div class="sec-head"><span class="k">Categories</span><span class="n">복수 선택 가능</span></div>' +
-        '<h3 class="sec-title">큰 카테고리 고르기</h3>' +
+        '<div class="sec-head"><span class="k">Build</span><span class="n">이번 30일의 중심</span></div>' +
+        buildBlockHTML() +
+      '</div>' +
+      (src ?
+        '<div class="sec">' +
+          '<div class="sec-head"><span class="k">Life Check</span><span class="n">참고</span></div>' +
+          lifeCardHTML(src, '인터뷰에서 정리한 방향이에요. 위 BUILD로 옮겨 두었습니다.') +
+        '</div>' : '') +
+      '<div class="sec">' +
+        '<div class="sec-head"><span class="k">More</span><span class="n">선택 · 여러 개 가능</span></div>' +
+        '<h3 class="sec-title">같이 챙길 다른 영역</h3>' +
+        '<p class="sec-note">함께 챙길 일상 루틴·다른 영역이 있다면 아래에서 더 붙일 수 있어요.</p>' +
         '<div class="cat-grid">' + list.map(tileHTML).join('') + '</div>' +
         addBlock +
       '</div>' +
-      empty +
       on.map(setupPanelHTML).join('') +
       '<div class="setup-tools">' +
         '<button class="mini-link" id="exampleBtn" type="button">예시로 채워보기</button>' +
@@ -1471,7 +1596,7 @@
 
     var sb = $('#startBtn');
     if (sb) {
-      sb.textContent = (S.started && hasPlan()) ? '목표 저장하고 이어가기 →' : '이 목표로 30일 시작하기 →';
+      sb.textContent = (S.started && hasPlan()) ? '실행계획 저장하고 이어가기 →' : '이 BUILD로 30일 시작하기 →';
     }
     wireSetup();
   }
@@ -1482,9 +1607,17 @@
       if (S.cats[k]) { S.cats[k].goal = inp.value; }
     });
   }
+  function syncBuild() {
+    var bi = $('#buildInp');
+    if (bi) { S.build = bi.value; }
+    var oi = $('#outInp');
+    if (oi) { S.outcome = oi.value; }
+  }
   function rerenderSetup() {
     var h = $('#setupScroll');
     var st = h ? h.scrollTop : 0;
+    syncGoals();
+    syncBuild();
     renderSetup();
     var h2 = $('#setupScroll');
     if (h2) { h2.scrollTop = st; }
@@ -1592,6 +1725,48 @@
         rerenderSetup();
       });
     });
+    /* 핵심 BUILD */
+    var bi = $('#buildInp');
+    if (bi) {
+      bi.addEventListener('input', function () {
+        S.build = bi.value;
+        if (S.buildFromCard && String(S.build).trim() !== String(S.buildFromCard).trim()) {
+          S.buildFromCard = '';
+          var f = $('.build-from');
+          if (f) { f.textContent = '이번 30일의 중심'; }
+        }
+        saveSoon();
+      });
+    }
+    var oi = $('#outInp');
+    if (oi) {
+      oi.addEventListener('input', function () { S.outcome = oi.value; saveSoon(); });
+    }
+    var bf = $('#buildAddForm');
+    if (bf) {
+      bf.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = $('#buildAddInp');
+        var text = String(inp && inp.value || '').replace(/\s+/g, ' ').trim();
+        if (!text) { if (inp) { inp.focus(); } return; }
+        syncGoals(); syncBuild();
+        S.buildTodos = buildList();
+        S.buildTodos.push({ id: newId(), text: text, done: false, created: todayKey() });
+        save();
+        rerenderSetup();
+        var again = $('#buildAddInp');
+        if (again) { again.focus(); }
+      });
+    }
+    all('[data-bdel]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-bdel');
+        syncGoals(); syncBuild();
+        S.buildTodos = buildList().filter(function (t) { return t.id !== id; });
+        save();
+        rerenderSetup();
+      });
+    });
     var tg = $('#cardToggle');
     if (tg) {
       tg.addEventListener('click', function () {
@@ -1608,8 +1783,18 @@
     var ex = $('#exampleBtn');
     if (ex) {
       ex.addEventListener('click', function () {
-        syncGoals();
+        syncGoals(); syncBuild();
         var filled = false;
+        if (!buildText() && !buildList().length) {
+          S.build = '새는 지출 한 항목을 찾아 줄이기';
+          S.outcome = '새는 지출 한 항목을 찾아 실제로 줄였다';
+          S.buildTodos = [
+            { id: newId(), text: '이번 주 카드값 내역 한 번 훑기', done: false, created: todayKey() },
+            { id: newId(), text: '구독 서비스 목록 적어 보기', done: false, created: todayKey() },
+            { id: newId(), text: '안 쓰는 구독 하나 해지하기', done: false, created: todayKey() }
+          ];
+          filled = true;
+        }
         if (!S.cats.body.todos.length && !String(S.cats.body.goal).trim()) {
           S.cats.body.on = true;
           S.cats.body.goal = '평일 아침 20분 걷기, 30일 동안 20번';
@@ -1631,7 +1816,7 @@
         }
         save();
         rerenderSetup();
-        toast(filled ? '예시로 BODY·MONEY를 채웠어요. 고쳐도 됩니다.' : '이미 채워져 있어요. 원하는 대로 고쳐 주세요.');
+        toast(filled ? '예시로 BUILD·BODY·MONEY를 채웠어요. 고쳐도 됩니다.' : '이미 채워져 있어요. 원하는 대로 고쳐 주세요.');
       });
     }
     var rb = $('#resetBtn');
@@ -1640,6 +1825,7 @@
         if (!confirm('이 기기의 목표·투두·체크업·리뷰 기록을 모두 지울까요? 되돌릴 수 없어요.')) { return; }
         S = fresh();
         S.noAutoLink = true;
+        linkSourceCard();
         save();
         renderSetup();
         updateHeader();
@@ -1651,6 +1837,31 @@
   /* ══════════════════════════════════════════
      5. 2단계 · 오늘 (체크 & 체크업)
      ══════════════════════════════════════════ */
+  /* 오늘 · 맨 위 핵심 BUILD 카드 */
+  function todayBuildHTML() {
+    if (!hasBuild()) { return ''; }
+    var m = doneMap(todayKey());
+    var list = buildList();
+    var done = list.filter(function (t) { return m[t.id]; }).length;
+    var rows = list.map(function (t) {
+      var on = !!m[t.id];
+      return '<div class="todo' + (on ? ' done' : '') + '" data-row="' + esc(t.id) + '">' +
+        '<button class="box' + (on ? ' on' : '') + '" type="button" data-tgl="' + esc(t.id) + '" aria-label="' + esc(t.text) + ' 완료 표시" aria-pressed="' + (on ? 'true' : 'false') + '">' + ICO_CHECK + '</button>' +
+        '<span class="tx">' + esc(t.text) + '</span>' +
+      '</div>';
+    }).join('');
+    if (!rows) { rows = '<div class="cat-empty">핵심 실행 투두가 아직 없어요. 세팅 화면에서 추가할 수 있어요.</div>'; }
+    return '<div class="cat-block today-build"><div class="panel" data-cat-panel="build">' +
+      '<div class="bd-head">' +
+        '<span class="bd-lab"><span class="bd-badge">BUILD</span><b>핵심</b></span>' +
+        '<span class="cat-meta" style="margin:0"><b data-cat-done="build">' + done + '/' + list.length + '</b> 완료</span>' +
+      '</div>' +
+      '<p class="cat-goal">' + esc(buildText() || '이번 30일 핵심을 아직 적지 않았어요') + '</p>' +
+      (outcomeText() ? '<p class="bd-outcome"><b>30일 후</b>' + esc(outcomeText()) + '</p>' : '') +
+      rows +
+    '</div></div>';
+  }
+
   function todayCatHTML(c) {
     var s = S.cats[c.k], m = doneMap(todayKey());
     var done = s.todos.filter(function (t) { return m[t.id]; }).length;
@@ -1724,12 +1935,13 @@
           '<span class="prog-pct" id="todayPct">' + pct + '%</span>' +
         '</div>' +
         '<div class="bar"><i id="todayBar" style="width:' + pct + '%"></i></div>' +
-        '<div class="prog-note"><span>카테고리 ' + activeCats().length + '개 · 투두 ' + total + '개</span><span>' + mdot(keyOf(startDate())) + ' – ' + mdot(keyOf(endDate())) + '</span></div>' +
+        '<div class="prog-note"><span>' + (hasBuild() ? '핵심 BUILD' + (activeCats().length ? ' + 카테고리 ' + activeCats().length + '개' : '') : '카테고리 ' + activeCats().length + '개') + ' · 투두 ' + total + '개</span><span>' + mdot(keyOf(startDate())) + ' – ' + mdot(keyOf(endDate())) + '</span></div>' +
       '</div>' +
 
       '<div class="sec">' +
         '<div class="sec-head"><span class="k">My Goals · To-do</span><span class="n" id="todaySum">' + dn + '/' + total + '</span></div>' +
         '<h3 class="sec-title">오늘 해볼 것</h3>' +
+        todayBuildHTML() +
         activeCats().map(todayCatHTML).join('') +
       '</div>' +
 
@@ -1775,6 +1987,8 @@
       var el = all('[data-cat-done="' + c.k + '"]')[0];
       if (el) { el.textContent = catDoneToday(c.k) + '/' + S.cats[c.k].todos.length; }
     });
+    var bd = all('[data-cat-done="build"]')[0];
+    if (bd) { bd.textContent = catDoneToday(BK) + '/' + buildList().length; }
   }
 
   function wireToday() {
@@ -1857,6 +2071,28 @@
     return 'w' + (n < 1 ? 1 : weekNoOf(todayKey()));
   }
 
+  /* 매니지먼트 · 핵심 BUILD 진행 */
+  function manageBuildHTML() {
+    if (!hasBuild()) { return ''; }
+    var list = buildList();
+    var ratio = catRatio(BK);
+    var rows = list.map(function (t) {
+      return '<div class="todo-line"><span>' + esc(t.text) + '</span><b>' + daysDone(t.id) + '일 해냄</b></div>';
+    }).join('');
+    if (!rows) { rows = '<div class="cat-empty">핵심 실행 투두가 아직 없어요.</div>'; }
+    return '<div class="cat-block"><div class="panel">' +
+      '<div class="bd-head">' +
+        '<span class="bd-lab"><span class="bd-badge">BUILD</span><b>핵심</b></span>' +
+        '<span class="cat-meta" style="margin:0"><b>' + ratio + '%</b> · 30일</span>' +
+      '</div>' +
+      '<p class="cat-goal">' + esc(buildText() || '-') + '</p>' +
+      (outcomeText() ? '<p class="bd-outcome"><b>30일 후</b>' + esc(outcomeText()) + '</p>' : '') +
+      '<div class="bar thin"><i style="width:' + ratio + '%"></i></div>' +
+      '<div class="prog-note"><span>오늘 ' + catDoneToday(BK) + '/' + list.length + ' 완료</span><span>' + elapsedDays() + '일째까지</span></div>' +
+      rows +
+    '</div></div>';
+  }
+
   function manageCatHTML(c) {
     var s = S.cats[c.k];
     var ratio = catRatio(c.k);
@@ -1879,6 +2115,7 @@
   function renderManage() {
     var host = $('#manageScroll');
     var st0 = host.scrollTop;
+    var on = activeCats();
     var keys = windowKeys();
     var counts = countIn(keys);
     var tk = todayKey();
@@ -1933,9 +2170,10 @@
       '</div>' +
 
       '<div class="sec">' +
-        '<div class="sec-head"><span class="k">Categories</span><span class="n">' + activeCats().length + '개</span></div>' +
-        '<h3 class="sec-title">카테고리별 진행 현황</h3>' +
-        activeCats().map(manageCatHTML).join('') +
+        '<div class="sec-head"><span class="k">Progress</span><span class="n">' + (hasBuild() ? 'BUILD' + (on.length ? ' + ' + on.length + '개' : '') : on.length + '개') + '</span></div>' +
+        '<h3 class="sec-title">진행 현황</h3>' +
+        manageBuildHTML() +
+        on.map(manageCatHTML).join('') +
       '</div>' +
 
       '<div class="sec">' +
@@ -2053,6 +2291,18 @@
     L.push('기간: ' + md(keyOf(startDate())) + ' – ' + md(keyOf(endDate())) + ' (' + dLabel(todayKey()) + (n >= 1 && n <= 30 ? ' · ' + n + '일째' : '') + ')');
     if (String(S.coverName || '').trim()) { L.push('이번 30일의 이름: ' + S.coverName); }
 
+    L.push('');
+    L.push('■ 30일 후 원하는 상태');
+    L.push(outcomeText() || '-');
+    if (hasBuild()) {
+      L.push('');
+      L.push('■ 핵심 BUILD — 달성률 ' + catRatio(BK) + '%');
+      if (buildText()) { L.push(buildText()); }
+      buildList().forEach(function (t) {
+        L.push('  ' + (isDoneOn(todayKey(), t.id) ? '[x] ' : '[ ] ') + t.text + ' (' + daysDone(t.id) + '일 해냄)');
+      });
+    }
+
     var src = readSourceCard();
     if (src && (src.headline || src.build || src.keep)) {
       L.push('');
@@ -2065,10 +2315,10 @@
     }
 
     L.push('');
-    L.push('■ 카테고리 목표 · 투두');
+    L.push('■ 함께 챙긴 영역');
     activeCats().forEach(function (c) {
       var s = S.cats[c.k];
-      L.push('[' + c.en + ' ' + c.ko + '] ' + (s.goal || '-') + ' — 30일 평균 ' + catRatio(c.k) + '%');
+      L.push('[' + c.en + ' ' + c.ko + '] ' + (s.goal || '-') + ' — 달성률 ' + catRatio(c.k) + '%');
       s.todos.forEach(function (t) {
         L.push('  ' + (isDoneOn(todayKey(), t.id) ? '[x] ' : '[ ] ') + t.text + ' (' + daysDone(t.id) + '일 해냄)');
       });
@@ -2185,8 +2435,8 @@
       }
     } else {
       b.style.display = 'inline-flex';
-      label.textContent = '목표 설정';
-      b.setAttribute('aria-label', '목표·카테고리 설정');
+      label.textContent = '실행계획';
+      b.setAttribute('aria-label', '30일 실행계획 설정');
     }
   }
 
@@ -2222,6 +2472,7 @@
 
   function init() {
     restore();
+    linkSourceCard();
 
     var fromInterview = false;
     try {
@@ -2238,22 +2489,18 @@
     });
 
     $('#startBtn').addEventListener('click', function () {
-      syncGoals();
-      var on = activeCats();
-      if (!on.length) { toast('큰 카테고리를 하나 이상 골라 주세요.'); return; }
-      for (var i = 0; i < on.length; i++) {
-        if (!String(S.cats[on[i].k].goal || '').trim()) {
-          toast(on[i].ko + '의 30일 목표를 한 줄 적어 주세요.');
-          var el = all('[data-goal="' + on[i].k + '"]')[0];
-          if (el) { el.focus(); }
-          return;
-        }
+      syncGoals(); syncBuild();
+      if (!buildText()) {
+        toast('이번 30일 핵심(BUILD)을 한 줄 적어 주세요.');
+        var bi = $('#buildInp');
+        if (bi) { bi.focus(); }
+        return;
       }
       var wasStarted = !!S.started;
       if (!S.start) { S.start = todayKey(); }
       S.started = true;
       save();
-      toast(wasStarted ? '목표를 저장했어요. 이어서 갑니다 🌿' : '30일을 시작합니다 🌿');
+      toast(wasStarted ? '실행계획을 저장했어요. 이어서 갑니다 🌿' : '30일을 시작합니다 🌿');
       showScreen(S.tab || 'today');
     });
 
