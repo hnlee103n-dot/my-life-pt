@@ -368,6 +368,7 @@
   }
   .strip b{flex:none;font-family:var(--serif);font-size:10px;font-weight:500;letter-spacing:.06em;color:var(--gold-ink);}
   .sum-row b{font-family:var(--serif);font-size:14px;font-weight:500;color:var(--ink);}
+  .sum-copy{display:flex;justify-content:flex-end;margin-top:6px;}
   .sum-row span{font-size:9.5px;letter-spacing:.04em;color:var(--muted);}
 
   /* ── 투두 ──────────────────────────────────── */
@@ -1469,9 +1470,11 @@
           '<textarea id="keep-' + w + '" data-rv="w' + w + '" data-f="keep" rows="2" placeholder="예: 아침에 운동화부터 신는 것">' + esc(rv.keep || '') + '</textarea>' +
           '<div class="foot"><span data-saved="w' + w + '"></span></div></div>' +
         '<div class="field"><label for="adjust-' + w + '">Adjust <em>조정할 것</em></label>' +
-          '<textarea id="adjust-' + w + '" data-rv="w' + w + '" data-f="adjust" rows="2" placeholder="예: 야근한 날은 저녁 산책으로 바꾸기">' + esc(rv.adjust || '') + '</textarea></div>' +
+          '<textarea id="adjust-' + w + '" data-rv="w' + w + '" data-f="adjust" rows="2" placeholder="예: 야근한 날은 저녁 산책으로 바꾸기">' + esc(rv.adjust || '') + '</textarea>' +
+          '<div class="foot"><span data-saved-2="w' + w + '"></span></div></div>' +
         '<div class="field"><label for="next-' + w + '">다음 주 한 줄</label>' +
-          '<textarea id="next-' + w + '" data-rv="w' + w + '" data-f="next" rows="2" placeholder="예: 3번만 걸어도 성공">' + esc(rv.next || '') + '</textarea></div>' +
+          '<textarea id="next-' + w + '" data-rv="w' + w + '" data-f="next" rows="2" placeholder="예: 3번만 걸어도 성공">' + esc(rv.next || '') + '</textarea>' +
+          '<div class="foot"><span data-saved-3="w' + w + '"></span></div></div>' +
       '</div>';
     }
 
@@ -1491,6 +1494,7 @@
           '<span>했음 <b>' + counts.did + '</b></span><span>조금 <b>' + counts.part + '</b></span><span>쉬어감 <b>' + counts.rest + '</b></span>' +
           '<span>' + dLabel(todayKey()) + '</span>' +
         '</div>' +
+        '<div class="sum-copy"><button class="mini-link" id="copyTop" type="button">AI 피드백용 요약 복사</button></div>' +
       '</div>' +
 
       '<div class="sec">' +
@@ -1524,33 +1528,39 @@
         clearTimeout(t);
         t = setTimeout(function () {
           save();
-          var mark = $('[data-saved="' + key + '"]');
-          if (mark) {
+          var marks = all('[data-saved="' + key + '"], [data-saved-2="' + key + '"], [data-saved-3="' + key + '"]');
+          marks.forEach(function (mark) {
             mark.textContent = '저장됨 ✓';
             setTimeout(function () { if (mark.textContent === '저장됨 ✓') { mark.textContent = ''; } }, 1600);
-          }
+          });
         }, 380);
       });
     });
 
+    function doCopy(btn, labelEl) {
+      if (btn) { btn.disabled = true; }
+      copyText(summaryText()).then(function (ok) {
+        if (btn) { btn.disabled = false; }
+        if (ok) {
+          if (btn) { btn.classList.add('is-copied'); }
+          if (labelEl) { labelEl.textContent = '복사했어요 ✓'; }
+          toast('MY LIFE AI에 붙여넣어 보세요.');
+          setTimeout(function () {
+            if (btn) { btn.classList.remove('is-copied'); }
+            if (labelEl) { labelEl.textContent = 'AI 피드백용 요약 복사'; }
+          }, 2600);
+        } else {
+          toast('복사가 막혔어요. 길게 눌러 직접 복사해 주세요.');
+        }
+      });
+    }
     var cp = $('#copySummary');
     if (cp) {
-      cp.addEventListener('click', function () {
-        var text = summaryText();
-        copyText(text).then(function (ok) {
-          if (ok) {
-            cp.classList.add('is-copied');
-            $('#copyLabel').textContent = '복사했어요 ✓';
-            toast('MY LIFE AI에 붙여넣어 보세요.');
-            setTimeout(function () {
-              cp.classList.remove('is-copied');
-              $('#copyLabel').textContent = 'AI 피드백용 요약 복사';
-            }, 2600);
-          } else {
-            toast('복사가 막혔어요. 길게 눌러 직접 복사해 주세요.');
-          }
-        });
-      });
+      cp.addEventListener('click', function () { doCopy(cp, $('#copyLabel')); });
+    }
+    var cpt = $('#copyTop');
+    if (cpt) {
+      cpt.addEventListener('click', function () { doCopy(null, null); });
     }
   }
 
